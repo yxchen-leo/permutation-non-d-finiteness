@@ -1,10 +1,10 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
   name: Non-D-finiteness for permutations avoiding 1234 and 1324
-  description: The generating series for permutations avoiding 1234 and 1324 is not D-finite over
-    any field of characteristic zero. No polynomial right side is possible, and the coefficient
-    sequence admits no eventual rational polynomial recurrence.
+  description: For permutations avoiding 1234 and 1324, the counting sequence satisfies no eventual
+    nonzero polynomial recurrence over the rationals. Over any field of characteristic zero, the
+    ordinary generating series satisfies no nonzero polynomial-coefficient linear differential equation
+    with polynomial right-hand side.
   authors:
     - Chen Yanxi
   license: Apache-2.0
@@ -14,21 +14,22 @@ sources:
   - title: Non-D-finiteness for permutations avoiding 1234 and 1324
     authors:
       - Chen Yanxi
-    id: output/pdf/PermutationAvoidance.pdf
+    id: https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/ebf15b801cd28778adf4a8a6979508b933b4755b/output/pdf/PermutationAvoidance.pdf
     type: paper
     relationship: formalizes
     location: Theorem 1.1
-    note: Companion manuscript, version 1.0.0, outside the software license. The alignment records
-      the limits of the formalization.
+    note: Companion paper, version 1.0.0, developed alongside the proof. The alignment below identifies
+      the statements and the limits of the formalization.
   - title: A053617, permutations avoiding 1234 and 1324
     authors:
       - The OEIS Foundation
     id: https://oeis.org/A053617
-    type: database entry
+    type: other
     relationship: adapts
-    note: The investigation concerns the D-finiteness question for all permutations in the avoidance
-      class. The stronger differential-algebraicity question raised in the literature remains separate.
-      Counts of involutions alone describe a different sequence.
+    note: OEIS database entry and conjecture. The investigation concerns the D-finiteness question
+      for all permutations in the avoidance class. The stronger differential-algebraicity question
+      raised in the literature remains separate. Counts of involutions alone describe a different
+      sequence.
   - title: Generating permutations with restricted containers
     id: https://arxiv.org/abs/1510.00269
     type: paper
@@ -57,7 +58,7 @@ sources:
       - P. Zinn-Justin
     relationship: background
 related_formalizations:
-  - id: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a053617.lean
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/854ab0532bb17aaa8ba8c1256ad1a80c4e8f6784/statements/oeis-a053617.lean
     relationship: adapts
     note: Permutation counts and P-recursiveness statement by Sudharsan Rajendiran.
   - id: https://github.com/lefttosolve2/open-math-agents/pull/294216
@@ -66,7 +67,7 @@ related_formalizations:
   - id: https://github.com/yxchen-leo/open-math-agents/tree/73cbf6d80fb74e289da0fbe071517e1b92249352/research/oeis-a053617
     relationship: builds-on
     note: Earlier independent Lean sources for the same problem. This edition reorganizes the proof,
-      updates the toolchain and adds comparisons with the paper. See docs/contributions.md.
+      updates the toolchain and adds comparisons with the paper. See the README for attribution.
 classification:
   arxiv:
     - math.CO
@@ -84,7 +85,7 @@ automation:
       tool_setup: Lean 4.35.0, Mathlib, Lake.Check, leanchecker, Python and TeX. Earlier work retains
         separate credit.
   notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization,
-    computation, verification and writing. See docs/contributions.md for attribution.
+    computation, verification and writing. See the README for attribution.
 status:
   scope: All three assertions of Theorem 1.1. The original pattern counts, the eventual recurrence
     obstruction over the rationals and the formal power series statements over arbitrary characteristic-zero
@@ -202,5 +203,3 @@ alignment:
 acknowledgements: Jay Pantone recorded the conjecture in OEIS A053617. Sudharsan Rajendiran supplied
   the benchmark statement. Contributors 12fn and HamsaOmar-dev discussed complements and avoidance
   classes. Albert, Homberger, Pantone, Shar and Vatter developed the related container approach.
-repository:
-  role: substantive-development

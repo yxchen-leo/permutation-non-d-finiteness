@@ -1,6 +1,0 @@
-* text=auto eol=lf
-*.lean text eol=lf
-*.tex text eol=lf
-*.py text eol=lf
-*.md text eol=lf
-*.pdf binary

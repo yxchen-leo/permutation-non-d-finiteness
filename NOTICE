@@ -1,12 +1,9 @@
 Non-D-finiteness for permutations avoiding 1234 and 1324
-Software and manuscript, version 1.0.0
+Lean formalization, derived from version 1.0.0
 
 Copyright 2026 Chen Yanxi for the new material.
-The Lean development, computation programs, verification and build scripts,
-and workflow are licensed under the Apache License, Version 2.0 (LICENSE).
-Pre-existing notices and contributor credits are retained. The manuscript,
-its TeX sources and its PDF are excluded from the software license.
-Copyright 2026 Chen Yanxi. All rights reserved for the manuscript.
+All files in this snapshot are distributed under the Apache License, Version 2.0.
+The companion paper is linked separately and is not part of this snapshot.
 
 This software includes modified material from Left to Solve.
 Copyright 2026 Guillaume Baud and the Left to Solve contributors.
@@ -26,4 +23,5 @@ https://github.com/yxchen-leo/open-math-agents/tree/73cbf6d80fb74e289da0fbe07151
 Changes in this edition include splitting the proof into modules, porting to
 Lean 4.35.0, adding independent paper statements and providing verification
 tools. The original contributors retain credit for their respective work.
-OpenAI Codex (GPT-6) was used extensively. See docs/contributions.md.
+OpenAI Codex (GPT-6) was used extensively. See the README and the contribution statement at
+https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/ebf15b801cd28778adf4a8a6979508b933b4755b/docs/contributions.md
