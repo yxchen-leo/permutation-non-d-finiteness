@@ -1,0 +1,58 @@
+\section{An arithmetic lemma for differential systems}\label{s:hankel}
+
+Write $\ddop=w\,\mathrm d/\mathrm dw$. The field $\K$ is closed under $\ddop$, since differentiation preserves the open disk of convergence and maps integer series to integer series. We need a rationality criterion. We include the proof to specify the integrality required of quotients.
+
+\begin{lemma}\label{l:hankel}
+Let $f=\sum_{j\ge0} f_jw^j\in\Q[[w]]$ and put $\Delta_n(f)=\det(f_{i+j})_{0\le i,j<n}$, with $\Delta_0=1$.
+\begin{enumerate}
+\item If $f=A_0/B_0$ with $A_0,B_0\in\Z[[w]]$ and $b=B_0(0)\ne0$, then $b^{2n}\Delta_n(f)\in\Z$.
+\item If $\Delta_n(f)=0$ for all sufficiently large $n$, then $f\in\Q(w)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion multiply the Hankel matrix on the left by the lower triangular convolution matrix of $B_0$ and on the right by its transpose. Each triangular determinant is $b^n$. The output is integral by
+\[
+ B_0(x)B_0(y)\sum_{i,j\ge0} f_{i+j}x^iy^j
+ =\frac{x A_0(x)B_0(y)-y A_0(y)B_0(x)}{x-y}.
+\]
+The numerator vanishes at $x=y$, so each homogeneous part is divisible by $x-y$ over the integers.
+
+For the second assertion take the largest $k$ with $\Delta_k(f)\ne0$. Choose $c_0,\ldots,c_{k-1}\in\Q$ so that
+$r_i=f_{i+k}-\sum_{j<k}c_j f_{i+j}$ vanishes for $0\le i<k$. If there is a first $m\ge k$ with $r_m\ne0$, operate on the matrix of size $m+1$. For $l=m-k,m-k-1,\ldots,0$ replace column $k+l$ by $C_{k+l}-\sum_{j<k}c_j C_{j+l}$, where $C_i$ denotes the original column $i$. The new entries in these columns are $r_{i+l}$. The upper right block is zero and the lower right block has zeros before its anti-diagonal and $r_m$ on it. This contradicts the maximality of $k$ since the upper left determinant is $\Delta_k(f)$. The argument includes $k=0$ with an empty linear combination. Thus the constant-coefficient recurrence holds at all indices and summing it proves rationality.
+\end{proof}
+
+\begin{proposition}\label{p:arithmetic}
+Let a finite column $V$ have entries in $\K$. Suppose that $Q\ddop V=P V$ with $Q\in\Q[w]$ nonzero and $P$ a matrix over $\Q[w]$. Then every entry of $V$ is a rational function.
+\end{proposition}
+\begin{proof}
+Clear constant denominators, so that $P,Q$ are integral. Multiplication of $V$ by a common power $w^h$ adds $hQ I$ to $P$. We may assume the entries are power series.
+
+For every $r<1$ the entries are meromorphic on $|w|<r$, by their representations as quotients. These meromorphic functions agree on overlaps by uniqueness of their germs, and satisfy the differential system there. A pole away from zero and the zeros of $Q$ is impossible. Choose a component with maximal pole order there. Its derivative has strictly higher pole order than any term on the right. At zero the entries are regular. Since $Q$ has finitely many zeros, some $b\ge0$ makes $U=Q^b V$ holomorphic throughout the unit disk. The representations in $\K$ also show that each entry $f$ of $U$ is a quotient of integer power series with denominator nonzero at zero. Indeed any common initial power of $w$ can be cancelled.
+
+Put $V^{[j]}=Q^j V$ and $d_0=\max(1,\deg Q,\max_{i,k}\deg P_{ik})$. The product rule gives
+\begin{equation}\label{eq:coeff}
+ m\coeff{w^m}V^{[j]}=\coeff{w^m}\big((P+j(\ddop Q)I)V^{[j-1]}\big)
+ \qquad (j\ge1).
+\end{equation}
+There is a constant $C\ge1$ such that the sum of the absolute values of all polynomial coefficients in any row of the multiplier is at most $Cj$. Fix
+\[
+ 0<\eta<\min\{1/(8d_0),1/(16C)\},\qquad l=\lfloor\eta n\rfloor.
+\]
+For any $0<\rho<1$ there is $M_\rho\ge1$ with
+$\norm{\coeff{w^m}U}_\infty\le M_\rho\rho^{-m}$ by Cauchy's estimate. For $n$ sufficiently large we have
+\begin{equation}\label{eq:high}
+ \norm{\coeff{w^m}Q^lU}_\infty\le 2^{-l} M_\rho\rho^{-m}
+ \qquad (m\ge n/2).
+\end{equation}
+Indeed, iterate \eqref{eq:coeff} for $j=b+l$ down to $b+1$. At each step the current index is at least $n/2-ld_0>n/4$ and the ratio of the row bound to this index is at most $4C(b+l)/n<1/2$ for large $n$. All indices reached are at most the initial $m$, so the same bound $M_\rho\rho^{-m}$ applies at the bottom of the iteration.
+
+Take a component $f$ of $U$ and write $Q=w^a Q_0$ with $Q_0(0)\in\Z\setminus\{0\}$. In the size $n$ Hankel matrix of $f$ leave the first $\lceil n/2\rceil$ rows unchanged. On all later rows apply lower triangular convolution by $Q_0^l$ to the original rows. In row $i$ and column $j$ the result is
+\[
+ \coeff{w^{i+j}} Q_0^l f=\coeff{w^{i+j+al}} Q^l f .
+\]
+Here $\deg Q_0^l<n/2$, so the full convolution fits in the matrix. The determinant has been multiplied by $Q_0(0)^{l\lfloor n/2\rfloor}$, of absolute value at least one. All indices used are below $3n$. Bounding the expanded determinant by \eqref{eq:high} on the later rows and the original Cauchy bound on the others gives
+\[
+ |\Delta_n(f)|\le n!\left(M_\rho\rho^{-3n}\right)^n 2^{-l\lfloor n/2\rfloor}.
+\]
+Choose $\rho$ sufficiently near one that $3\log(1/\rho)<\eta(\log 2)/4$. The last bound is $\exp(-c n^2)$ or smaller for some $c>0$ and all large $n$. Even after multiplication by the fixed denominator factor of Lemma~\ref{l:hankel} it tends to zero. Hence the integral multiples of the determinants eventually vanish, and the lemma gives $f\in\Q(w)$. This proves the proposition after dividing out the common multipliers.
+\end{proof}

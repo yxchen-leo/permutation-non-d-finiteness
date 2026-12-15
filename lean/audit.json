@@ -1,0 +1,85 @@
+{
+  "modules": [
+    {
+      "module": "PermutationAvoidance.Encoding",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "PermutationAvoidance.Walks",
+      "imports": [
+        "PermutationAvoidance.Encoding"
+      ]
+    },
+    {
+      "module": "PermutationAvoidance.Transfer",
+      "imports": [
+        "PermutationAvoidance.Walks"
+      ]
+    },
+    {
+      "module": "PermutationAvoidance.Parity",
+      "imports": [
+        "PermutationAvoidance.Transfer"
+      ]
+    },
+    {
+      "module": "PermutationAvoidance.Arithmetic",
+      "imports": [
+        "PermutationAvoidance.Parity"
+      ]
+    },
+    {
+      "module": "PermutationAvoidance.Layers",
+      "imports": [
+        "PermutationAvoidance.Arithmetic"
+      ]
+    },
+    {
+      "module": "PermutationAvoidance.Obstruction",
+      "imports": [
+        "PermutationAvoidance.Layers"
+      ]
+    },
+    {
+      "module": "PermutationAvoidance.Generating",
+      "imports": [
+        "PermutationAvoidance.Obstruction"
+      ]
+    },
+    {
+      "module": "PermutationAvoidance",
+      "imports": [
+        "PermutationAvoidance.Generating"
+      ]
+    },
+    {
+      "module": "Solution",
+      "imports": [
+        "PermutationAvoidance"
+      ]
+    },
+    {
+      "module": "Challenge",
+      "imports": [
+        "Mathlib"
+      ]
+    }
+  ],
+  "additional_theorems": [
+    "Avoidance.valid_walk",
+    "Avoidance.reflection_eq",
+    "Avoidance.walk_sum",
+    "Avoidance.H_eq",
+    "Avoidance.parity_nonrational",
+    "Avoidance.no_quadratic",
+    "Avoidance.Arithmetic.via_square",
+    "Avoidance.Layers.H_local",
+    "Avoidance.Layers.solved",
+    "OMA.S_oeis_a053617.main",
+    "A053617.no_eventual_recurrence",
+    "A053617.no_polynomial_rhs",
+    "A053617.not_d_finite"
+  ]
+}

@@ -1,0 +1,206 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Non-D-finiteness for permutations avoiding 1234 and 1324
+  description: The generating series for permutations avoiding 1234 and 1324 is not D-finite over
+    any field of characteristic zero. No polynomial right side is possible, and the coefficient
+    sequence admits no eventual rational polynomial recurrence.
+  authors:
+    - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+    - Chen Yanxi
+sources:
+  - title: Non-D-finiteness for permutations avoiding 1234 and 1324
+    authors:
+      - Chen Yanxi
+    id: output/pdf/PermutationAvoidance.pdf
+    type: paper
+    relationship: formalizes
+    location: Theorem 1.1
+    note: Companion manuscript, version 1.0.0, outside the software license. The alignment records
+      the limits of the formalization.
+  - title: A053617, permutations avoiding 1234 and 1324
+    authors:
+      - The OEIS Foundation
+    id: https://oeis.org/A053617
+    type: database entry
+    relationship: adapts
+    note: The investigation concerns the D-finiteness question for all permutations in the avoidance
+      class. The stronger differential-algebraicity question raised in the literature remains separate.
+      Counts of involutions alone describe a different sequence.
+  - title: Generating permutations with restricted containers
+    id: https://arxiv.org/abs/1510.00269
+    type: paper
+    location: Section 5.2 and Conjecture 5.4
+    authors:
+      - M. H. Albert
+      - C. Homberger
+      - J. Pantone
+      - N. Shar
+      - V. Vatter
+    relationship: background
+  - title: Involutions avoiding 4321 and another pattern of length four
+    id: https://arxiv.org/abs/2609.39952
+    type: paper
+    location: Related problem for involutions
+    authors:
+      - M. Barnabei
+      - N. Castronuovo
+      - M. Silimbani
+    relationship: background
+  - title: q-Difference equations for two classes of pattern avoiding permutations
+    id: https://arxiv.org/abs/2608.09078
+    type: paper
+    location: Other avoidance classes
+    authors:
+      - P. Zinn-Justin
+    relationship: background
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a053617.lean
+    relationship: adapts
+    note: Permutation counts and P-recursiveness statement by Sudharsan Rajendiran.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/294216
+    relationship: builds-on
+    note: Original single-file proof submission.
+  - id: https://github.com/yxchen-leo/open-math-agents/tree/73cbf6d80fb74e289da0fbe071517e1b92249352/research/oeis-a053617
+    relationship: builds-on
+    note: Earlier independent Lean sources for the same problem. This edition reorganizes the proof,
+      updates the toolchain and adds comparisons with the paper. See docs/contributions.md.
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05A15
+    - 05A05
+    - 11B37
+    - 13F25
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models:
+        - GPT-6
+      tool_setup: Lean 4.35.0, Mathlib, Lake.Check, leanchecker, Python and TeX. Earlier work retains
+        separate credit.
+  notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization,
+    computation, verification and writing. See docs/contributions.md for attribution.
+status:
+  scope: All three assertions of Theorem 1.1. The original pattern counts, the eventual recurrence
+    obstruction over the rationals and the formal power series statements over arbitrary characteristic-zero
+    fields are included. The 3 placeholders in the independent challenge are outside the solution
+    import graph.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: PermutationAvoidanceClaim.no_recurrence
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: PermutationAvoidanceClaim.no_polynomial_rhs
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: PermutationAvoidanceClaim.not_d_finite
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+fidelity:
+  divergences: The formal proof uses coefficient arrays for the transfer relation and denominator
+    clearing on smaller disks. The paper uses equivalent rational kernels and a pole argument. The
+    conjecture on nonlinear algebraic differential equations is outside the result.
+review:
+  status: agent-reviewed
+  notes: Codex checked the formal declarations and correspondence to the manuscript. No independent
+    peer review or priority determination is asserted.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+    - source: Theorem 1.1, no eventual polynomial recurrence over the rationals
+      lean: PermutationAvoidanceClaim.no_recurrence
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, polynomial right sides over fields of characteristic zero
+      lean: PermutationAvoidanceClaim.no_polynomial_rhs
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, non-D-finiteness
+      lean: PermutationAvoidanceClaim.not_d_finite
+      module: lean/Solution.lean
+      status: proved
+    - source: Section 2, the word and walk conditions agree
+      lean: Avoidance.valid_walk
+      module: lean/PermutationAvoidance/Encoding.lean
+      status: proved
+    - source: Section 2, subtraction of invalid and reflected pairs
+      lean: Avoidance.reflection_eq
+      module: lean/PermutationAvoidance/Walks.lean
+      status: proved
+    - source: Section 2, generating sum for the paths
+      lean: Avoidance.walk_sum
+      module: lean/PermutationAvoidance/Walks.lean
+      status: proved
+    - source: Section 4, identification of the transformed series
+      lean: Avoidance.H_eq
+      module: lean/PermutationAvoidance/Parity.lean
+      status: proved
+    - source: Section 4, nonrationality after reduction modulo two
+      lean: Avoidance.parity_nonrational
+      module: lean/PermutationAvoidance/Parity.lean
+      status: proved
+    - source: Proposition 4.1, exclusion of quadratic relations
+      lean: Avoidance.no_quadratic
+      module: lean/PermutationAvoidance/Parity.lean
+      status: proved
+    - source: Sections 8 and 9, arithmetic obstruction via a square root
+      lean: Avoidance.Arithmetic.via_square
+      module: lean/PermutationAvoidance/Arithmetic.lean
+      status: proved
+    - source: Section 7, local decomposition on each smaller disk
+      lean: Avoidance.Layers.H_local
+      module: lean/PermutationAvoidance/Obstruction.lean
+      status: proved
+    - source: Section 9, recurrence obstruction
+      lean: Avoidance.Layers.solved
+      module: lean/PermutationAvoidance/Obstruction.lean
+      status: proved
+    - source: Section 1, the original benchmark recurrence statement
+      lean: OMA.S_oeis_a053617.main
+      module: lean/PermutationAvoidance/Obstruction.lean
+      status: proved
+    - source: Theorem 1.1, obstruction after any finite initial segment
+      lean: A053617.no_eventual_recurrence
+      module: lean/PermutationAvoidance/Generating.lean
+      status: proved
+    - source: Theorem 1.1, inhomogeneous polynomial obstruction
+      lean: A053617.no_polynomial_rhs
+      module: lean/PermutationAvoidance/Generating.lean
+      status: proved
+    - source: Theorem 1.1, homogeneous differential obstruction
+      lean: A053617.not_d_finite
+      module: lean/PermutationAvoidance/Generating.lean
+      status: proved
+    - source: Sections 2, 3 and 7, numerical and algebraic checks
+      status: not-formalized
+      note: The finite tables and the alternative cleared rational identity are reproduced separately.
+        The formal proof derives the transfer relation on coefficient arrays.
+acknowledgements: Jay Pantone recorded the conjecture in OEIS A053617. Sudharsan Rajendiran supplied
+  the benchmark statement. Contributors 12fn and HamsaOmar-dev discussed complements and avoidance
+  classes. Albert, Homberger, Pantone, Shar and Vatter developed the related container approach.
+repository:
+  role: substantive-development

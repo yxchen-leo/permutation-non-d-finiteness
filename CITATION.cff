@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://citation-file-format.github.io/1.2.0/schema.json
+cff-version: 1.2.0
+message: Cite the manuscript for the mathematical results. Cite this software version for the Lean
+  proofs and computations. See NOTICE for attribution and license scope.
+title: Non-D-finiteness for permutations avoiding 1234 and 1324 (Lean sources and replication material)
+authors:
+  - family-names: Chen
+    given-names: Yanxi
+type: software
+version: 1.0.0
+abstract: The generating series for permutations avoiding 1234 and 1324 is not D-finite over any
+  field of characteristic zero. No polynomial right side is possible, and the coefficient sequence
+  admits no eventual rational polynomial recurrence.
+keywords:
+  - pattern avoidance
+  - permutations
+  - D-finiteness
+  - P-recursiveness
+  - formal power series
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: Non-D-finiteness for permutations avoiding 1234 and 1324
+  authors:
+    - family-names: Chen
+      given-names: Yanxi
+  year: 2026
+  notes: Manuscript, 16 December 2026, version 1.0.0. All rights reserved.
+  url: https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/v1.0.0/output/pdf/PermutationAvoidance.pdf
+license: Apache-2.0
+repository-code: https://github.com/yxchen-leo/permutation-non-d-finiteness
+date-released: '2026-12-16'

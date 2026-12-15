@@ -1,0 +1,23 @@
+\section{Formal verification and provenance}\label{s:lean}
+The \href{https://github.com/yxchen-leo/permutation-non-d-finiteness}{companion Lean~4 project} starts with permutations of a finite ordered set and defines an occurrence by four increasing indices and all pairwise order comparisons. The three independent target statements are the two assertions of Theorem~\ref{t:main} and the homogeneous differential consequence. None requires the reader to supply a functional equation for $A$.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Role in the argument\\
+\midrule
+\tx{Encoding}, \tx{Walks} & Two words, reflection, first-mark recurrence\\
+\tx{Transfer} & Conjugation, band and diagonal equations\\
+\tx{Parity} & Exclusion of quadratic relations\\
+\tx{Layers} & Angular recurrence and finite decomposition\\
+\tx{Obstruction} & Descent, root identities and vanishing\\
+\tx{Arithmetic} & Differential systems and Hankel determinants\\
+\tx{Generating} & Passage to arbitrary characteristic-zero fields\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are differences of presentation. The formal derivation of \eqref{eq:band} uses identities for shifts of coefficient arrays. Section~\ref{s:transfer} gives a rational generating-function calculation instead. The analytic part of the formal proof clears denominators on smaller disks and uses coefficient estimates there. Section~\ref{s:hankel} uses a pole argument to present the same arithmetic mechanism. Neither the proof of Theorem~\ref{t:main} nor the formal development assumes any finite list of enumerated values. The scripts supplied for comparison verify the cleared polynomial identity in Section~\ref{s:transfer} and compute independent initial coefficients.
+
+\subsection*{Attribution and assistance}
+The Lean problem statement for A053617 is credited to Sudharsan Rajendiran. Contributors \tx{12fn} and \tx{HamsaOmar-dev} discussed the complement and related avoidance classes on Left to Solve. The proof recorded in~\cite{formal} uses the two-path method presented here. An earlier argument by the same account used a different container description. OpenAI Codex (GPT-6) was used extensively for research, construction of the proof, Lean formalization, independent tests and writing.

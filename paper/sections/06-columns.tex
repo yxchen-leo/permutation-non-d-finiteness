@@ -1,0 +1,40 @@
+\section{Finitely many initial values}\label{s:columns}
+
+Fix $0<r<1$ throughout this section. For $f\in\Sring$ set
+\[
+ \norm f_r=\sum_{n\ge0}|\coeff{w^n}f|\,r^n,
+\]
+allowing infinity. This is submultiplicative on the ring where it is finite. In particular $E_0^{-1}$ has finite norm, by its geometric series expansion.
+
+\begin{lemma}\label{l:columns}
+There are an integer $L\ge4$, a number $C>1$ and finitely many arrays $Z_j$ over $\Sring$ such that
+\[
+ Y_{N,a}=\sum_j b_j Z_j(N,a),\qquad
+ \norm{Z_j(N,a)}_r\le C^{N+a},
+\]
+where $b_j$ are the values $Y_{k,l}$ with $0\le l\le k<L$.
+\end{lemma}
+\begin{proof}
+We define an iteration leaving rows $N<L$ fixed. All indices $a\ge0$ are allowed in higher rows, even if $a>N$. For a trial array $U$, the new values are
+\begin{align}
+ U'_{N,0}&= E_0 U_{N-2,0}-\sum_{g=0}^3 t_g U_{N-4+g,0}
+          -q^{N-2}R_{N-2,0}(U),\label{eq:h0}\\
+ U'_{N,a}&=E_0^{-1}\big(Dq^2 U_{N,a-1}+q^N R_{N,a}(U)\big)
+           \qquad(a\ge1).\label{eq:hpos}
+\end{align}
+These are \eqref{eq:layer} at $(N-2,0)$ and $(N,a)$, respectively, since $t_4=1$. In particular the actual array is fixed.
+
+First we show that the bounds $\norm{U_{N,a}}_r\le C^{N+a}$ are preserved for suitable $C,L$. The terms outside the $R$ expressions have inputs with the sum of indices at most $N+a-1$. Their coefficient norms are bounded independently of $N,a$. Choose $C$ large enough to bound their total norm by $C^{N+a}/2$, and also large enough that $r^2(1+C^{-1})<1$. For the remaining terms use
+\[
+ \binom{N+1}{j}\le C^j(1+C^{-1})^{N+1}.
+\]
+By the description following \eqref{eq:layer}, after dividing by $C^{N+a}$ the remaining contribution in either update is bounded by
+\[
+ K(C,r)\, r^{2(N-2)}(1+C^{-1})^{N+1}.
+\]
+Indeed the ordinary terms shift the sum of indices by at most three. The binomial terms multiply only entries with second index zero, so $C^j$ is absorbed by $C^a$ up to a fixed factor $C$. There are uniformly bounded numbers of terms. Taking $L$ sufficiently large proves the assertion.
+
+Second, the iteration stabilizes coefficientwise. Say two arrays agree to level $t$ if they agree modulo $w^k$ at $(N,a)$ whenever $4k+N\le t$. With equal low rows their images then agree to level $t+1$. In \eqref{eq:h0} the undamped inputs have strictly smaller row indices and all other inputs have row at most $N$ and a factor $q^{N-2}$. In \eqref{eq:hpos} every input has row at most $N+2$ and a factor divisible by $w$. Dropping one unit of required $w$-adic precision saves four units of level. This proves the improvement, including $k=1$ where a factor $w$ already suffices. Agreement to level zero is automatic. Comparing two iterates with any fixed difference in iteration count therefore proves stabilization. The limit is fixed because each output uses only finitely many entries and multiplication by fixed series. It is the unique fixed point with those low rows.
+
+For each initial cell in the statement put a one there and zeros in all other cells, including the high rows. Iterate and call the limit $Z_j$. Each finite partial norm of a limiting entry has the required bound by stabilization, hence so does its full norm. The finite linear combination with multipliers $b_j$ is fixed and has the actual low rows, including zeros for $l>k$. Uniqueness proves the claim.
+\end{proof}
