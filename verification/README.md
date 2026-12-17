@@ -2,6 +2,8 @@
 
 Version 1.0.0 · [Manifest and environment](manifest.json) · [SHA-256 inventory](SHA256SUMS)
 
+The 18 December 2026 layout update preserves the manuscript version. The [paper log](paper.log) covers the new PDF and source archive. The Lean log covers the unchanged proof sources.
+
 | Check | Recorded result |
 | --- | --- |
 | [Lean reconstruction](lean.log) | 11 project modules built from source with the pinned dependencies |
@@ -9,7 +11,8 @@ Version 1.0.0 · [Manifest and environment](manifest.json) · [SHA-256 inventory
 | Independent interface | 3 statements and their referenced definitions matched in `Lake.Check` |
 | Kernel | `leanchecker --from-export` accepted the solution with all audited declarations and their dependencies |
 | [Exact examples](computations.log) | All recorded values reproduced |
-| [Manuscript](paper.log) | Tectonic built the paper directly and again after ZIP extraction |
+| [Manuscript](paper.log) | Tectonic built the paper and its extracted archive. pdfLaTeX also compiled the archive. |
+| [Margins](../scripts/check_pdf.py) | All 15 pages passed the one-inch check, including running heads and page numbers. |
 
 The 3 `sorry` placeholders belong exclusively to the deliberately separate challenge module. The proof modules contain none. The recorded comparison used the public Lake libraries on Windows. The optional Linux command has its own CI output.
 
@@ -20,5 +23,5 @@ Run `python scripts/verify_release.py` to verify the checkout. The manifest cove
 The deterministic source bundle `PermutationAvoidance-arXiv.zip` has 42 entries. Recreate it with `python scripts/package_arxiv.py --test`. Its SHA-256 digest is
 
 ```text
-a8c00ef0cdf1788c080624a8e08324ab9a680723e4fd88e7379f9d55b115cff4
+58eadc3e0f4dd51ed017cdf4f3da46346ebbcbd31501707590fad6537db8b41a
 ```
