@@ -2,17 +2,17 @@
 
 **Chen Yanxi** · Manuscript dated 16 December 2026 · Typeset 18 December 2026 · 15 pages
 
-[Read the paper](output/pdf/PermutationAvoidance.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md)
+[Read the paper](output/pdf/PermutationAvoidance.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md) · [Releases](https://github.com/yxchen-leo/permutation-non-d-finiteness/releases)
 
-Let $a_n$ count the permutations avoiding both $1234$ and $1324$, with $a_0=1$. Then $A(t)=\sum_{n\ge0}a_nt^n$ satisfies no nonzero linear differential equation with polynomial coefficients and polynomial right side over any field of characteristic zero. The sequence has no eventual nonzero polynomial recurrence over the rationals.
+Let $a_n$ count the permutations avoiding both $1234$ and $1324$, with $a_0=1$. Then $A(t)=\sum_{n\ge0}a_nt^n$ satisfies no nonzero linear differential equation with polynomial coefficients and polynomial right side over any field of characteristic zero. No nontrivial **linear** recurrence with polynomial coefficients in $n$ over the rationals holds for all sufficiently large $n$.
 
 [Original question, A053617](https://oeis.org/A053617) · [Proof outline](docs/proof-outline.md) · [History](HISTORY.md)
 
 ## Formal proof and scope
 
-All three assertions of Theorem 1.1. The original pattern counts, the eventual recurrence obstruction over the rationals and the formal power series statements over arbitrary characteristic-zero fields are included.
+Lean covers all three assertions of Theorem 1.1, starting from the original pattern counts. The differential equations are interpreted in the ring of formal power series.
 
-The formal proof uses coefficient arrays for the transfer relation and denominator clearing on smaller disks. The paper uses equivalent rational kernels and a pole argument. The conjecture on nonlinear algebraic differential equations is outside the result.
+The formal proof uses coefficient arrays for the transfer relation and denominator clearing on smaller disks. The paper uses equivalent rational kernels and a pole argument.
 
 The [Lean guide](lean/README.md) explains the separation between the [independent statements](lean/Challenge.lean) and their solutions. The [machine-readable map](formalization.yaml) records 3 main targets and 13 additional audited declarations. The proof modules contain no placeholders.
 

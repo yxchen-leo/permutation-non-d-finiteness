@@ -2,7 +2,7 @@
 
 [Read the manuscript](../output/pdf/PermutationAvoidance.pdf) · [Original question](https://oeis.org/A053617) · [Declaration index](theorem-map.md)
 
-Let $a_n$ count the permutations avoiding both $1234$ and $1324$, with $a_0=1$. Then $A(t)=\sum_{n\ge0}a_nt^n$ satisfies no nonzero linear differential equation with polynomial coefficients and polynomial right side over any field of characteristic zero. The sequence has no eventual nonzero polynomial recurrence over the rationals.
+Let $a_n$ count the permutations avoiding both $1234$ and $1324$, with $a_0=1$. Then $A(t)=\sum_{n\ge0}a_nt^n$ satisfies no nonzero linear differential equation with polynomial coefficients and polynomial right side over any field of characteristic zero. No nontrivial **linear** recurrence with polynomial coefficients in $n$ over the rationals holds for all sufficiently large $n$.
 
 ## Argument
 
