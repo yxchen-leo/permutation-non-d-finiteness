@@ -1,5 +1,5 @@
 Non-D-finiteness for permutations avoiding 1234 and 1324
-Software and manuscript, version 1.1.0
+Software version 1.1.1, manuscript version 1.1.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The Lean development, computation programs, verification and build scripts,
@@ -32,3 +32,5 @@ Version 1.1.0 adds the standalone Recurrence module and specializes it in
 Generating. It extends the comparison targets and updates verification,
 references and exposition. OpenAI Codex (gpt-6.3-astra) assisted in this
 revision. Credits above refer to the original development.
+
+Version 1.1.1 confines the optional source archive to the listed modules.

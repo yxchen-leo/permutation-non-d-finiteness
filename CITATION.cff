@@ -7,7 +7,7 @@ authors:
 - family-names: Chen
   given-names: Yanxi
 type: software
-version: 1.1.0
+version: 1.1.1
 abstract: The ordinary generating series for permutations avoiding 1234 and 1324 is not D-finite. Over
   any field of characteristic zero there is no nonzero polynomial-coefficient linear recurrence valid
   on a tail, and no nonzero linear differential equation with polynomial coefficients and polynomial right

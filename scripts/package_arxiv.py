@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -37,7 +38,7 @@ statements and replays the exported proof dependencies. The second checks
 the finite calculations described in computations/README.md.
 
 Further documentation and a theorem index are available at
-https://github.com/yxchen-leo/permutation-non-d-finiteness/tree/v1.1.0
+https://github.com/yxchen-leo/permutation-non-d-finiteness/tree/v1.1.1
 """
 
 
@@ -65,7 +66,14 @@ def gather() -> dict[str, bytes]:
              "scripts/check_computations.py"]
     files += ["computations/finite.py", "computations/expected.txt", "computations/transform.py",
               "verification/provenance.json"]
-    files.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / "lean").rglob("*.lean"))
+    modules = json.loads((ROOT / "lean/audit.json").read_text("utf-8"))["modules"]
+    for row in modules:
+        name = row["module"]
+        if not re.fullmatch(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*", name):
+            raise SystemExit(f"Invalid Lean module {name}")
+        files.append("lean/" + name.replace(".", "/") + ".lean")
+    if len(set(files)) != len(files):
+        raise SystemExit("Duplicate ancillary entry")
     for name in files:
         file = ROOT / name
         if not file.is_file() or file.is_symlink() or not file.resolve().is_relative_to(ROOT):

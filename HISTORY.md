@@ -1,5 +1,9 @@
 # Version history
 
+## Version 1.1.1 · 20 December 2026
+
+The optional source packager now reads its Lean inventory from [audit.json](lean/audit.json). It excludes downloaded dependencies, generated files and local experiments, including in a checkout where Lake has already run. The article, proofs, dependency lock, finite computations and published manuscript files are unchanged from [v1.1.0](https://github.com/yxchen-leo/permutation-non-d-finiteness/releases/tag/v1.1.0).
+
 ## Version 1.1.0 · 20 December 2026
 
 Theorem 1.1 now excludes eventual recurrences over every characteristic-zero field. [Proposition 9.1](paper/sections/09-conclusion.tex) and [Recurrence](lean/PermutationAvoidance/Recurrence.lean) give both directions of the comparison with the rational formulation. The two-path example, extraction of coefficients, projection, determinant estimate and source references have been revised.

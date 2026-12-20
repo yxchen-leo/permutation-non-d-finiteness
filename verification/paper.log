@@ -3,7 +3,7 @@ No missing characters, overfull boxes or unresolved references in final log.
 PASS tectonic PermutationAvoidance.pdf (168647 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP PermutationAvoidance-arXiv.zip 45 files SHA256 5e32230c7c910f6eafd7baba99b125fb65a56e987fd373b86abed08aa046a6a5
+ZIP PermutationAvoidance-arXiv.zip 45 files SHA256 23d9a158182c2c60224c7c590237fa501d72fe19855fe81f85980fe4973c8962
 
 Layout check using Poppler
 US Letter, 18 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).

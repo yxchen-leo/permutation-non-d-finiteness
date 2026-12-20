@@ -1,6 +1,6 @@
 # Non-D-finiteness for permutations avoiding 1234 and 1324
 
-**Chen Yanxi** · Version 1.1.0 · 20 December 2026 · 18 pages
+**Chen Yanxi** · Software 1.1.1 · Manuscript 1.1.0 · 20 December 2026 · 18 pages
 
 [Read the paper](output/pdf/PermutationAvoidance.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md) · [Releases](https://github.com/yxchen-leo/permutation-non-d-finiteness/releases)
 

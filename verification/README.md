@@ -1,6 +1,6 @@
 # Verification record
 
-Version 1.1.0 · [Manifest](manifest.json) · [SHA-256 inventory](SHA256SUMS) · [How to reproduce the checks](../docs/reproducibility.md)
+Version 1.1.1 · [Manifest](manifest.json) · [SHA-256 inventory](SHA256SUMS) · [How to reproduce the checks](../docs/reproducibility.md)
 
 | Check | Result |
 | --- | --- |
@@ -20,4 +20,4 @@ Run `python scripts/verify_release.py` to check the file inventory. The manifest
 
 The release attachment `paper-source.zip` contains the TeX sources for the article. Its digest is `aae89f25999573edc25bf20bc5fe11761453c18e9a900db95052b25afeae72aa`.
 
-Running `python scripts/package_arxiv.py --test` also includes the Lean library, verification scripts and programs for the examples. The resulting `PermutationAvoidance-arXiv.zip` has 45 files. Its SHA-256 is `5e32230c7c910f6eafd7baba99b125fb65a56e987fd373b86abed08aa046a6a5`.
+Running `python scripts/package_arxiv.py --test` also includes the Lean library, verification scripts and programs for the examples. The resulting `PermutationAvoidance-arXiv.zip` has 45 files. Its SHA-256 is `23d9a158182c2c60224c7c590237fa501d72fe19855fe81f85980fe4973c8962`.
