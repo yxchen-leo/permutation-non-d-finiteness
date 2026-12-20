@@ -1,6 +1,6 @@
 name = "PermutationAvoidancePaper"
-version = "1.0.0"
-defaultTargets = ["PermutationAvoidance", "Challenge", "Solution"]
+version = "1.1.0"
+defaultTargets = ["PermutationAvoidance", "Challenge", "Solution", "Audit"]
 
 [[require]]
 name = "mathlib"
@@ -15,3 +15,6 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+[[lean_lib]]
+name = "Audit"

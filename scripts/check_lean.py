@@ -34,7 +34,7 @@ def command(args: list, directory: Path = PACKAGE) -> str:
 
 
 def inputs() -> dict[str, str]:
-    files = list(PACKAGE.glob("*.lean")) + list((PACKAGE / "PermutationAvoidance").rglob("*.lean"))
+    files = list(PACKAGE.glob("*.lean")) + list((PACKAGE / "PermutationAvoidance").glob("*.lean"))
     for path in ("lakefile.toml", "lean-toolchain", "lake-manifest.json",
                  "audit.json", "comparator.json"):
         files.append(PACKAGE / path)
@@ -86,8 +86,8 @@ def environment(work: Path, mathlib: Path | None) -> tuple[dict, dict]:
 def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     targets = config["theorem_names"]
     names = [*targets, *audit["additional_theorems"]]
-    need(len(targets) == 3 and len(names) == 16 and len(set(names)) == len(names)
-         and all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in names),
+    need(len(targets) == 12 and len(names) == 723 and len(set(names)) == len(names)
+         and all(re.fullmatch(r"[A-Za-z0-9_.₀₁₂]+", n) for n in names),
          "Invalid or incomplete list of theorems")
     need(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
          and config["definition_names"] == []
@@ -101,11 +101,13 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
         need(name not in done and rel in files, f"Bad module {name}")
         text = (PACKAGE / rel).read_text("utf-8")
         imports = re.findall(r"(?m)^(?:public )?import (.+)$", text)
-        need(imports == row["imports"] and set(imports) <= done and "Challenge" not in imports,
+        need(imports == row["imports"] and "Challenge" not in imports
+             and all(dep in done or dep.startswith("Mathlib.") for dep in imports),
              f"Unexpected imports in {name}")
         if name == "Challenge":
-            need(imports == ["Mathlib"] and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == 3,
-                 "Challenge must contain exactly the 3 independent proof obligations")
+            need(imports and all(m == "Mathlib" or m.startswith("Mathlib.") for m in imports)\
+                 and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == len(targets),
+                 "Challenge must contain exactly the listed independent proof obligations")
         else:
             forbidden = r"\b(sorry|admit|sorryAx|axiom|native_decide|ofReduceBool|ofReduceNat|unsafe)\b"
             need(not re.search(forbidden, text), f"Unexpected proof shortcut in {name}")
@@ -113,6 +115,9 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
         done.add(name)
     need(sources == {f for f in files if f.endswith(".lean")} and
          {"Challenge", "Solution", "PermutationAvoidance"} <= done, "Module inventory mismatch")
+    audit_source = (PACKAGE / "Audit.lean").read_text("utf-8")
+    reported = re.findall(r"(?m)^#print axioms (\S+)$", audit_source)
+    need(reported == names, "Audit.lean is out of sync with the theorem inventory")
     return names
 
 
@@ -130,16 +135,16 @@ def compile_modules(audit: dict, work: Path, lean: Path, env: dict) -> None:
         need(not result.returncode and obj.is_file(), result.stdout or f"Failed {module}")
         warnings = [line for line in result.stdout.splitlines() if "warning:" in line]
         if module == "Challenge":
-            need(len(warnings) == 3 and all("declaration uses " in line and "sorry" in line
+            need(len(warnings) == len(load("comparator.json")["theorem_names"]) and all("declaration uses " in line and "sorry" in line
                                            for line in warnings), result.stdout)
-            print("Challenge contains 3 intentional placeholders outside the proof graph.")
+            print("Challenge contains intentional placeholders outside the proof graph.")
         else:
             need(not warnings, result.stdout)
 
 
 def arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--mathlib", type=Path, help="An already cached, pinned Mathlib checkout")
-    parser.add_argument("--temp-dir", type=Path, help="Parent for isolated build and export files")
+    parser.add_argument("--temp-dir", "--tmp", type=Path, help="Parent for isolated build and export files")
     parser.add_argument("--lake-comparator", action="store_true",
                         help="Also run the Linux Lake comparator command (requires bubblewrap)")
 

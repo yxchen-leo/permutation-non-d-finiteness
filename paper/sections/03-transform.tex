@@ -1,6 +1,9 @@
 \section{A change of basis}\label{s:transfer}
 
-Write $R=(1-q)^{-1}$, $g=(1+q)R$. The matrix $Q$ indexed by nonnegative integers is defined by
+Each interior state in \eqref{eq:walk} can be followed by infinitely many
+others. We change basis so that an entry with total index $N$ depends
+only on entries with total index between $N-2$ and $N+2$.
+Write $R=(1-q)^{-1}$, $g=(1+q)R$. We use the matrix $Q$ defined by
 \[
  \sum_{i,j\ge0}Q_{ij}x^iy^j=\frac1{1-wx-wy+xy}.
 \]
@@ -14,7 +17,8 @@ This follows by expansion in $y$. We have $Q^t=Q$, $\calT^2=R I$ and $w^{|i-j|}\
  V_{ij}=\sum_{k,l\ge0}Q_{ik}Q_{jl}W(k+1,l+1),\qquad
  e_{ij}=\ind{i=j=0}.
 \]
-Here $\chi$ denotes an indicator. The symbol $H$ from now on always denotes the series in \eqref{eq:change}.
+Here $\chi$ denotes an indicator. We first derive the equations for $V$
+and the relation between $H$ and $V_{00}$.
 
 \begin{proposition}\label{p:band}
 Set
@@ -58,7 +62,18 @@ The latter also holds with the two states interchanged. For the nonnegative quad
  =\frac{1+zgw\big((1-wx)^{-1}+(1-wy)^{-1}\big)}{1-z(x+y)} .
 \]
 
-Consider the interior kernel $E(i+1,j+1;k+1,l+1)$, using the monomial $x^i y^l u^k v^j$ in this order. The unrestricted part $\cA$ has coefficient $D_{k-i,j-l}$. Summing over the smaller index in each difference yields the factor $1/((1-xu)(1-yv))$. The other factor follows from the four quadrants. For the excluded part $\cB$ write $i=c+r,k=a+r,j=b+s,l=d+s$, with $r,s\ge0$. Summing over $r,s$ gives the same factor. Thus the generating function of $\cA-\cB$ is $\JS/((1-xu)(1-yv))$, where
+For $E(i+1,j+1;k+1,l+1)$ use the monomial $x^i y^l u^k v^j$.
+The contribution of $\cA$ is $D_{k-i,j-l}$. Summing the common powers
+of $xu$ and $yv$ gives a factor $1/((1-xu)(1-yv))$.
+The two quadrants in which $k-i$ and $j-l$ have the same weak sign
+give $L(x,y)+L(u,v)-g$, with the origin counted once.
+The strict mixed quadrants contribute the terms in $xv$ and $yu$ below.
+
+In $\cB$ write $i=c+r$, $k=a+r$, $j=b+s$, $l=d+s$ with $r,s\ge0$.
+Summing over $r,s$ gives the same factor. The two unrestricted words
+supply the product of geometric series subtracted in the last term.
+Thus the generating function of $\cA-\cB$ is
+$\JS/((1-xu)(1-yv))$, where
 \begin{align*}
  \JS={}&L(x,y)+L(u,v)-g\\
  &+gq\left(\frac{xv}{(1-wx)(1-wv)}
@@ -83,17 +98,50 @@ and define $U(x,u)=(p_0+p_1(x+u)+p_2(x^2+u^2))/(1-xu)$. We claim the transformed
 For the algebra, $(1-w\tau(x))^{-1}=R(1-wx)$, $1-z(\tau(x)+\tau(y))=Z_{xy}/(g J_{xy})$ and
 $L(\tau(x),\tau(y))=g R^2 J_{xy} L_{xy}/Z_{xy}$.
 After clearing denominators the needed identity is
-\begin{align*}
+\begin{equation}\label{eq:cleared}
+\begin{aligned}
  &(1-xu)(1-yv)\bigl(U(x,u)+U(y,v)-p_0+qp_2(xv+yu)+q-q^3\bigr)\\
  &\quad=J_{xy}L_{xy}Z_{uv}+J_{uv}L_{uv}Z_{xy}\\
  &\qquad+\bigl(q((w-x)(w-v)+(w-y)(w-u))-(1-q)^2\bigr) Z_{xy}Z_{uv}\\
  &\qquad-(1-q^2)J_{xy}J_{uv}.
-\end{align*}
-Expansion using $q=w^2$ proves this polynomial identity. The accompanying computation also checks it coefficient by coefficient.
+\end{aligned}
+\end{equation}
+Expanding both sides in $x,y,u,v,w$ with $q=w^2$ proves \eqref{eq:cleared}.
 
-To read off the coefficients in \eqref{eq:rational}, first remove the common powers of $xy$ and of $uv$ in the monomial. Each removed pair contributes a factor $q$ and leaves $N-M$ unchanged. What remains uses either $x,u$ or $y,v$, accounted for by $U$ with the constant counted once, or a mixed pair $x,v$ or $y,u$. A mixed pair with both exponents positive can only contribute with both exponents one because the band stops at two. This gives the terms with $qp_2$. The correction $q-q^3$ applies precisely when nothing remains. Consequently, after dividing by $g^2R^2/(1-q^2)$, the coefficients are those of $B$ apart from its last term.
+We now extract the coefficient of $x^i y^l u^k v^j$ in
+\eqref{eq:rational}. Write $a=\min(i,l)$, $b=\min(k,j)$.
+Every monomial of the numerator omits at least one of $x,y$ and
+at least one of $u,v$. Hence $(xy)^a(uv)^b$ comes from the two
+geometric series and contributes $q^{a+b}$. Put
+\[
+ (i',l',k',j')=(i-a,l-a,k-b,j-b).
+\]
+Then $N-M=i'+j'-k'-l'$ and
+\[
+ \min(i+k,j+l)=a+b+\min(i'+k',j'+l').
+\]
+For a residual monomial in $x,u$ or in $y,v$ the last minimum is
+zero. Expanding $U$ gives $p_{|N-M|}$, with the constant counted
+once. For $x^s v^t$ or $y^s u^t$ with $s,t>0$ we have
+$|N-M|=s+t$ and the last minimum is $\min(s,t)$.
+The only nonzero coefficient occurs for $s=t=1$, giving $qp_2$.
+The correction $q-q^3$ occurs precisely for $i=l$ and $j=k$,
+when the residual monomial is $1$. These are all the terms of $B$
+except the subtraction at the origin.
 
 By \eqref{eq:ends} the reflected kernel is $gw^6 w^{i+j+k+l}$. The sequence $(w^i)_{i\ge0}$ is sent to $R\ind{i=0}$. Since $g(1-q^2)R^2=g^2$, the reflected kernel contributes exactly the subtraction of $q^3e_{ij}e_{kl}$ in $B$ after the same division. Thus the fourfold transform of the full interior kernel is $g^2R^2 B/(1-q^2)$.
 
-Apply $Q\otimes Q$ to the interior equation \eqref{eq:walk}. Its inverse is $R^{-2}(Q\otimes Q)$, so the transformed operator has the fourfold transform just computed multiplied by $R^{-2}$. These products are legitimate coefficientwise, since the kernel has order at least $|i-k|+|j-l|$ and $Q$ has the stated order bound. The forcing term becomes $(1+q)qR^2 e_{ij}$ and $z^2g^2=qR^2$, proving \eqref{eq:band}. At state $(0,0)$ use \eqref{eq:ends} and $Q_{0i}=w^i$ to obtain \eqref{eq:recover}. Finally \eqref{eq:band} is unchanged by transposing $V$. Its right side has a factor $q$ and each row has finite support. Successive coefficients therefore determine a unique solution, proving symmetry.
+We apply $Q\otimes Q$ to the interior equation in \eqref{eq:walk}.
+Since its inverse is $R^{-2}(Q\otimes Q)$, the conjugated operator
+is $R^{-2}$ times the fourfold transform.
+The kernel has order at least $|i-k|+|j-l|$ by
+\eqref{eq:destination}, and $w^{|i-j|}\mid Q_{ij}$.
+Thus the products are defined coefficientwise.
+The inhomogeneous term becomes $(1+q)qR^2 e_{ij}$.
+Using $z^2g^2=qR^2$ gives \eqref{eq:band}.
+At state $(0,0)$ we use \eqref{eq:ends} and $Q_{0i}=w^i$ to obtain
+\eqref{eq:recover}. Finally \eqref{eq:band} is unchanged by
+transposing $V$. Its right side has a factor $q$ and each row has
+finite support. Successive coefficients therefore determine a unique
+solution, so $V$ is symmetric.
 \end{proof}

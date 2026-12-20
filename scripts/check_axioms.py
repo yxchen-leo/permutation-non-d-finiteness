@@ -17,7 +17,7 @@ def check(names: list[str], lean: Path, work: Path, env: dict[str, str]) -> None
     if proc.returncode or "warning:" in proc.stdout:
         raise SystemExit(proc.stdout)
     for name in names:
-        pattern = rf"^'{re.escape(name)}' depends on axioms: \[([^\]]*)\]\s*$"
+        pattern = rf"^'{re.escape(name)}' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$"
         rows = re.findall(pattern, proc.stdout, flags=re.MULTILINE)
         if len(rows) != 1:
             raise SystemExit(f"Expected exactly one axiom report for {name}\n{proc.stdout}")

@@ -1,6 +1,8 @@
 \section{Finitely many initial values}\label{s:columns}
 
-Fix $0<r<1$ throughout this section. For $f\in\Sring$ set
+We want to separate a finite list of initial values, whose convergence
+we do not know, from the series multiplying them in all later rows.
+For this purpose fix $0<r<1$ and set, for $f\in\Sring$,
 \[
  \norm f_r=\sum_{n\ge0}|\coeff{w^n}f|\,r^n,
 \]
@@ -28,13 +30,34 @@ First we show that the bounds $\norm{U_{N,a}}_r\le C^{N+a}$ are preserved for su
 \[
  \binom{N+1}{j}\le C^j(1+C^{-1})^{N+1}.
 \]
-By the description following \eqref{eq:layer}, after dividing by $C^{N+a}$ the remaining contribution in either update is bounded by
+For the terms containing $R$ in \eqref{eq:h0} and \eqref{eq:hpos}
+we use the expansion in \eqref{eq:binomial}. After division by $C^{N+a}$
+their total contribution is at most
 \[
  K(C,r)\, r^{2(N-2)}(1+C^{-1})^{N+1}.
 \]
-Indeed the ordinary terms shift the sum of indices by at most three. The binomial terms multiply only entries with second index zero, so $C^j$ is absorbed by $C^a$ up to a fixed factor $C$. There are uniformly bounded numbers of terms. Taking $L$ sufficiently large proves the assertion.
+The terms with fixed polynomial coefficients increase the sum of
+indices by at most three. In \eqref{eq:binomial} we have $j\le a+1$
+and the second index of the input is zero, so $C^j/C^a\le C$.
+The number of terms is bounded independently of $N,a$.
+Since $r^2(1+C^{-1})<1$, we may take $L$ large enough that the
+displayed bound is at most $1/2$.
 
-Second, the iteration stabilizes coefficientwise. Say two arrays agree to level $t$ if they agree modulo $w^k$ at $(N,a)$ whenever $4k+N\le t$. With equal low rows their images then agree to level $t+1$. In \eqref{eq:h0} the undamped inputs have strictly smaller row indices and all other inputs have row at most $N$ and a factor $q^{N-2}$. In \eqref{eq:hpos} every input has row at most $N+2$ and a factor divisible by $w$. Dropping one unit of required $w$-adic precision saves four units of level. This proves the improvement, including $k=1$ where a factor $w$ already suffices. Agreement to level zero is automatic. Comparing two iterates with any fixed difference in iteration count therefore proves stabilization. The limit is fixed because each output uses only finitely many entries and multiplication by fixed series. It is the unique fixed point with those low rows.
+Next we prove coefficientwise stabilization. Say two arrays agree
+to level $t$ if their entries at $(N,a)$ agree modulo $w^k$
+whenever $4k+N\le t$. If their rows below $L$ are equal, their
+images agree to level $t+1$. Indeed, suppose $4k+N\le t+1$ and
+$k\ge1$. Outside $q^{N-2}R_{N-2,0}(U)$ in \eqref{eq:h0} the inputs
+have row index $M<N$, so $4k+M\le t$.
+Inside this term, and throughout \eqref{eq:hpos}, each input has
+a multiplier divisible by $w$ and row index $M\le N+2$.
+It suffices to have $4(k-1)+M\le t$, including when $k=1$.
+
+Agreement to level zero is automatic. Thus iterates at stages $j$
+and $j+h$ agree to level $j$ for all $h\ge0$, which proves
+stabilization. Each update uses finitely many entries and fixed
+multipliers, so the limit is a fixed point. Two fixed points with
+the same rows below $L$ agree at every level and hence coincide.
 
 For each initial cell in the statement put a one there and zeros in all other cells, including the high rows. Iterate and call the limit $Z_j$. Each finite partial norm of a limiting entry has the required bound by stabilization, hence so does its full norm. The finite linear combination with multipliers $b_j$ is fixed and has the actual low rows, including zeros for $l>k$. Uniqueness proves the claim.
 \end{proof}

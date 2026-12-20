@@ -3,6 +3,8 @@ Copyright 2026 Chen Yanxi. Licensed under Apache-2.0.
 The comparison uses the public interfaces of Lake.Check in Lean 4.35.0.
 The primitive list follows Lake/CLI/Check.lean in that version.
 -/
+module
+
 import Lake.Check.Compare
 import Lake.Check.Axioms
 
@@ -19,7 +21,7 @@ private def loadExport (path : String) : IO LeanExport.ExportedEnv :=
 
 /-- Read two exports without importing either submission. Only the named theorems
 may change proof terms. All definitions used in their types must match. -/
-def main (args : List String) : IO Unit := do
+public def main (args : List String) : IO Unit := do
   let source :: answer :: more :: names := args
     | throw (IO.userError "expected challenge, solution, audit-list and theorem names")
   if names.isEmpty then throw (IO.userError "empty theorem list")

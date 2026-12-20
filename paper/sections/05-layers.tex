@@ -1,6 +1,9 @@
 \section{The equations on layers}\label{s:layers}
 
-We now work again over $\Sring$. Put
+We return to $\Sring$ to study the second use of the recurrence.
+We collect the entries with $i+j=N$ in a polynomial $F_N(v)$.
+Expanding at $v=1$ will separate an equation for the values $F_N(1)$
+from the equations for the higher coefficients. Put
 \[
  D=(1-q)^2(1-q^2),\qquad E_0=D(1-q^2),\qquad
  X_{ij}=w^{3(i+j)}V_{ij}.
@@ -40,7 +43,13 @@ The following finite identity explains the choice of marking variable.
  &+q^N\big(v^{N+1}(1-q^2v)q^l-c_g(v)(qv)^l\big).
 \end{aligned}
 \end{equation}
-To verify it, start with $q^{N+l}\sum_{i=0}^N v^i$. For $0\le i<l+\epsilon_g$ replace $q^{N+l}v^i$ by $q^k(q^2v)^i$. This uses $k+l=N-2+g$ to split at the change of the minimum. A term at equality can go either way. If $l+\epsilon_g=N+2$, the extra difference at $i=N+1$ is zero. Sum the two geometric progressions and use $k+2(l+\epsilon_g)=N+l+\delta_g$.
+To verify \eqref{eq:geom}, start with $q^{N+l}\sum_{i=0}^N v^i$.
+Since $k+l=N-2+g$, the inequality $i+k<N-i+l$ is equivalent
+to $2i<2l+2-g$. We replace $q^{N+l}v^i$ by $q^k(q^2v)^i$
+for $0\le i<l+\epsilon_g$, allowing either choice at equality.
+If $l+\epsilon_g=N+2$, the extra difference at $i=N+1$ is zero.
+Summing the two progressions and using
+$k+2(l+\epsilon_g)=N+l+\delta_g$ gives the identity.
 
 Multiply \eqref{eq:scaled} by $(qv)^i L(v)$ and sum over the layer. The source occurs only for $N=0$. The symmetry $X_{kl}=X_{lk}$ allows $q^l$ and $(qv)^l$ to give $A_M$ and $F_M(v)$. Therefore
 \begin{align}
@@ -48,7 +57,14 @@ Multiply \eqref{eq:scaled} by $(qv)^i L(v)$ and sum over the layer. The source o
  J_N(v)&=v^{N+1}(1-q^2v)C_N-\sum_g t_g c_g(v) F_M(v)\notag\\
  &\qquad +q^2(1-q^2)L(v) F_N(v).\notag
 \end{align}
-For an arbitrary array $Y$ interpret $F_N(v)$ as $\sum_{a\ge0}Y_{N,a}(v-1)^a$ and define $R_{N,a}(Y)=\coeff{(v-1)^{a+1}}J_N(v)$. Take $Y_{N,-1}=0$. Equation \eqref{eq:angular} gives
+We need the coefficient operators also on arrays other than $Y$.
+Given $U=(U_{N,a})_{N,a\ge0}$, substitute
+$\sum_{a\ge0}U_{M,a}(v-1)^a$ for each $F_M(v)$ in $J_N$ and
+$U_{M,0}$ for $A_M$ in $C_N$. Define $R_{N,a}(U)$ to be the
+coefficient of $(v-1)^{a+1}$ in the resulting series.
+
+For the particular array $Y$ of coefficients of $F_N$, comparison
+at degree $a+1$ in \eqref{eq:angular} gives, with $Y_{N,-1}=0$,
 \begin{equation}\label{eq:layer}
 \begin{aligned}
  E_0Y_{N,a}={}&\ind{a=0}C_N+Dq^2Y_{N,a-1}+q^N R_{N,a}(Y)\\
@@ -56,7 +72,7 @@ For an arbitrary array $Y$ interpret $F_N(v)$ as $\sum_{a\ge0}Y_{N,a}(v-1)^a$ an
 \end{aligned}
 \end{equation}
 Each $R_{N,a}$ is a finite linear combination of entries at layers $N-2,\ldots,N+2$, with second indices $0,a-1,a,a+1$. The only coefficients depending explicitly on $N$ for $N\ge2$ come from
-\[
+\begin{equation}\label{eq:binomial}
  \big((1-q^2)\tbinom{N+1}{a+1}-q^2\tbinom{N+1}a\big)C_N .
-\]
+\end{equation}
 The other coefficients are drawn from a fixed finite list of polynomials. These facts will be used both for convergence and for summation.

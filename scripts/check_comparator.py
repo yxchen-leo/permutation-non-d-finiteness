@@ -39,11 +39,11 @@ def verify(package: Path, work: Path, env: dict[str, str], tools: dict[str, Path
     # Compile a separate checker using only the pinned toolchain's Lake libraries.
     # It reads the exported data and does not import either project module.
     check_env = dict(env, LEAN_PATH=str(Path(env["LEAN_SYSROOT"]) / "lib" / "lean"))
-    checker = work / ("CheckExports.exe" if os.name == "nt" else "CheckExports")
-    code = package.parent / "scripts" / "CheckExports.lean"
+    checker = work / ("CheckTypes.exe" if os.name == "nt" else "CheckTypes")
+    code = package.parent / "scripts" / "CheckTypes.lean"
     (work / code.name).write_bytes(code.read_bytes())
-    run([tools["lean"], "-j1", "-c", "CheckExports.c", code.name], work, check_env)
-    run([tools["leanc"], "-O2", "-o", checker, "CheckExports.c", "-lLake", "-lLeanExport"],
+    run([tools["lean"], "-j1", "-c", "CheckTypes.c", code.name], work, check_env)
+    run([tools["leanc"], "-O2", "-o", checker, "CheckTypes.c", "-lLake", "-lLeanExport"],
         work, check_env)
     expect = (f"Lake.Check matched {len(targets)} statements and checked "
               f"{len(targets) + len(other)} theorem dependencies.")

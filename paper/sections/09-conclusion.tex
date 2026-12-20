@@ -1,34 +1,119 @@
 \section{Excluding recurrences and differential equations}\label{s:finish}
+We first relate the different coefficient fields in
+Theorem~\ref{t:main}. We will then use the arithmetic conclusion
+of Proposition~\ref{p:arithmetic} and the field in
+Corollary~\ref{c:global} to contradict Proposition~\ref{p:noquad}.
+
+The next proposition gives the form of the classical equivalence
+in~\cite[Theorems~1.2 and~1.5]{stanley} that we need.
+We give the coefficient calculation to show why a recurrence over
+$\Q$ suffices and how to obtain a homogeneous equation without
+initial terms.
+
+\begin{proposition}\label{p:fields}
+Let $a_n$ be any sequence of natural numbers, $A(t)=\sum_{n\ge0}a_nt^n$
+and $K$ a field of characteristic zero. The following are equivalent.
+In each assertion the order $r\ge0$ may be chosen separately, with
+$p_r\ne0$.
+\begin{enumerate}
+\item $\sum_{i=0}^r p_i(n)a_{n+i}=0$ for every $n\ge0$, with $p_i\in\Q[Y]$.
+\item $\sum_{i=0}^r p_i(n)a_{n+i}=0$ for all sufficiently large $n$, with $p_i\in K[Y]$.
+\item $\sum_{i=0}^r p_i(t)A^{(i)}(t)=0$ with $p_i\in K[t]$.
+\item $\sum_{i=0}^r p_i(t)A^{(i)}(t)=b(t)$ with $p_i,b\in K[t]$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$(1)\Rightarrow(2)$.
+The embedding $\Q\hookrightarrow K$ preserves the equation and
+the nonzero leading polynomial.
+
+$(2)\Rightarrow(3)$.
+If the recurrence starts at $N$, multiply every $p_i$ by
+$\prod_{j=0}^{N-1}(Y-j)$. It now holds for every $n\ge0$,
+and $p_r$ is still nonzero. Put $\partial=t\,\mathrm d/\mathrm dt$ and
+\[
+ q_i(Y)=p_i(Y)\prod_{j=i+1}^r(Y+j),\qquad
+ L=\sum_{i=0}^r q_i(\partial)\Big(\frac{\mathrm d}{\mathrm dt}\Big)^i .
+\]
+By the product rule $L$ is a sum of polynomial multiples of
+derivatives. The operator $\partial$ acts on $t^n$ by multiplication
+by $n$, while the $i$th derivative contributes the factors
+$n+1,\ldots,n+i$. Thus
+\[
+ \coeff{t^n} L A
+ =\Big(\prod_{j=1}^r(n+j)\Big)\sum_{i=0}^r p_i(n)a_{n+i}=0 .
+\]
+Choose $n\ge0$ with $p_r(n)\ne0$, possible since $K$ has
+characteristic zero. Only $i=r$ contributes to
+$\coeff{t^n} L(t^{n+r})=p_r(n)\prod_{j=1}^r(n+j)\ne0$.
+Therefore at least one polynomial coefficient of $L$ is nonzero.
+
+$(3)\Rightarrow(4)$. Take $b=0$.
+
+$(4)\Rightarrow(1)$.
+Choose an integer $d_1\ge0$ with $d_1\ge\max_i\deg p_i$ and
+$d_1>\deg b$, using $\deg 0=-\infty$. Write
+$p_i=\sum_{j=0}^{d_1}c_{ij}t^j$.
+On the $\Q$-span of the $c_{ij}$ choose a $\Q$-linear functional
+nonzero on a coefficient of $p_r$. Write $b_{ij}\in\Q$ for the
+images. Applying the functional to the coefficient of $t^{n+d_1}$ gives
+\[
+ \sum_{i,j}b_{ij}\left(\prod_{v=0}^{i-1}(n+d_1-j+1+v)\right)
+ a_{n+d_1-j+i}=0
+ \qquad(n\ge0).
+\]
+We group the terms by $k=d_1-j+i$. Let $m$ be the least index
+with some $b_{mu}\ne0$. For $k=d_1-u+m$ evaluate the coefficient
+polynomial at $n=u-d_1$. The term $i=m$ gives $m!\,b_{mu}$.
+Every term with $i>m$ has $j=u+i-m$ and a zero factor at $v=i-m-1$.
+Lower orders vanish by the choice of $m$. Thus some coefficient
+polynomial is nonzero, and taking the largest such shift gives (1).
+\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t:main}]
-Assume first that a recurrence as in the theorem holds for all $n\ge N$. We may multiply all $p_i(Y)$ by $\prod_{k=0}^{N-1}(Y-k)$ to obtain a recurrence for all $n\ge0$, still with nonzero top coefficient. Put $\partial=t\,\mathrm d/\mathrm dt$. Multiplication by $t^{n+r}$ and summation show that
-\[
- \sum_{i=0}^r t^{r-i}p_i(\partial-i)A(t)
-\]
-is a polynomial. The omitted contributions come from $a_0,\ldots,a_{i-1}$ in each shift. The operator is nonzero since its terms send $t^m$ to distinct powers and $p_r(m-r)\ne0$ for all large $m$.
+We return to the simultaneous avoidance counts. By
+Proposition~\ref{p:fields}, either a recurrence or a differential
+equation as excluded in the theorem would give a rational recurrence
+valid for all $n\ge0$. Applying the proposition with $K=\Q$, we
+obtain a homogeneous differential equation of order $r$ over $\Q[t]$,
+with leading coefficient $p_r(t)\ne0$.
 
-Consequently $1$ and finitely many successive Euler derivatives of $A$ span a space over $\Q(t)$ containing $A$ and closed under $\partial$. Indeed, solve for the derivative of largest order in the equation. In order zero $A$ itself is rational. Substitute $t=z^2$ as in \eqref{eq:change}. The identity
-\[
- (1+q)\ddop A(z^2)=2(1-q)(\partial A)(z^2)
-\]
-and its counterparts for successive derivatives give a finite column $V$ containing $H$ and satisfying a system $\ddop V=M V$ over $\Q(w)$. One may include $H$ also in the order zero case. Substitution preserves nonzero polynomial denominators because $z^2$ has positive finite order.
+Put $\partial=t\,\mathrm d/\mathrm dt$.
+Since $t^i(\mathrm d/\mathrm dt)^i=\prod_{j=0}^{i-1}(\partial-j)$,
+the coefficient of the highest power of $\partial$ in the resulting
+equation is $t^{-r}p_r(t)\ne0$. Solving for that power,
+we obtain a finite list $A,\partial A,\ldots$ whose span over
+$\Q(t)$ is closed under $\partial$. In order zero the equation
+would give $A=0$, contrary to $a_0=1$.
 
-By Corollary~\ref{c:global}, $H\in\K(d)$. This field is closed under $\ddop$ since $d^2$ is a nonzero polynomial and
+Let $V$ be the column obtained by substituting $t=z^2$ as in
+\eqref{eq:change} in this list. Substitution preserves nonzero
+polynomial denominators because $z^2$ has positive finite order.
+For $V_j=(\partial^j A)(z^2)$ the chain rule gives
+\[
+ \ddop V_j=\frac{2(1-q)}{1+q}\,V_{j+1},\qquad
+ V_{j+1}=\frac{1+q}{2(1-q)}\,\ddop V_j .
+\]
+By the first identity and the differential equation we have
+$\ddop V=M V$ over $\Q(w)$. By Corollary~\ref{c:global},
+$V_0=H\in\K(d)$. The field $\K(d)$ is closed under $\ddop$ since
+$d^2$ is a nonzero polynomial and
 \[
  \ddop d=\frac{\ddop(d^2)}{2d^2}d .
 \]
-Thus the chosen column, made up of the constant and the substituted derivatives, lies in $\K(d)$. If $d\in\K$, Proposition~\ref{p:arithmetic} makes $H$ rational. Otherwise write $V=V_0+dV_1$ uniquely with components over $\K$. Comparing coefficients gives
-\[
- \ddop V_0=M V_0,\qquad
- \ddop V_1=\left(M-\frac{\ddop(d^2)}{2d^2} I\right)V_1 .
-\]
-After clearing denominators, Proposition~\ref{p:arithmetic} applies to both columns. In either case $H$ satisfies a nontrivial polynomial equation of degree at most two over $\Q(w)$, contrary to Proposition~\ref{p:noquad}.
+The second chain rule identity therefore gives $V_j\in\K(d)$
+successively for every $j$.
 
-Finally suppose $\sum_{i=0}^r p_i A^{(i)}=b$ over a field $K$ of characteristic zero. Choose $d_1\ge\max_i\deg p_i$ with $d_1>\deg b$ and write $p_i=\sum_{j=0}^{d_1}c_{ij}t^j$. A $\Q$-linear functional on the finite span of these coefficients can be chosen nonzero on a nonzero coefficient of $p_r$. Write $b_{ij}\in\Q$ for the images. Applying this functional to the coefficient of $t^{n+d_1}$ gives
+If $d\in\K$, we clear the denominators of $M$ and apply
+Proposition~\ref{p:arithmetic} directly to $V$. Otherwise write
+$V=U+dW$ uniquely with both columns over $\K$. Comparing
+coefficients of $1,d$ gives
 \[
- \sum_{i,j}b_{ij}\left(\prod_{v=0}^{i-1}(n+d_1-j+1+v)\right)
-                 a_{n+d_1-j+i}=0
- \qquad(n\ge0).
+ \ddop U=M U,\qquad
+ \ddop W=\left(M-\frac{\ddop(d^2)}{2d^2} I\right)W .
 \]
-Group the terms by $k=d_1-j+i$. To see that some polynomial survives, take the smallest $m$ with $b_{mu}\ne0$ for some $u$. At the shift $k=d_1-u+m$ evaluate the coefficient polynomial at $n=u-d_1$. The term $i=m$ gives $m!\,b_{mu}$. Every term with $i>m$ has $j=u+i-m$ and a vanishing factor at $v=i-m-1$. Lower orders vanish by choice of $m$. We have obtained a nontrivial rational recurrence, already excluded. This proves both assertions.
+After clearing denominators we apply Proposition~\ref{p:arithmetic}
+to each column. In both cases $H\in\Q(w)+d\,\Q(w)$.
+Since $d^2\in\Q[w]$, this contradicts the linear independence of
+$1,H,H^2$ in Proposition~\ref{p:noquad}.
 \end{proof}

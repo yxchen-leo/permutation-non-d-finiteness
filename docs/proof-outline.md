@@ -2,15 +2,17 @@
 
 [Read the manuscript](../output/pdf/PermutationAvoidance.pdf) · [Original question](https://oeis.org/A053617) · [Declaration index](theorem-map.md)
 
-Let $a_n$ count the permutations avoiding both $1234$ and $1324$, with $a_0=1$. Then $A(t)=\sum_{n\ge0}a_nt^n$ satisfies no nonzero linear differential equation with polynomial coefficients and polynomial right side over any field of characteristic zero. No nontrivial **linear** recurrence with polynomial coefficients in $n$ over the rationals holds for all sufficiently large $n$.
+Let $a_n$ count the permutations of length $n$ avoiding both $1234$ and $1324$, with $a_0=1$. We prove that the ordinary generating function $A(t)=\sum_{n\ge0}a_nt^n$ is **not D-finite**.
+
+Over any field of characteristic zero there is no nonzero linear differential equation with polynomial coefficients and a polynomial right side for $A(t)$. There is also no nontrivial linear recurrence with polynomial coefficients for the counts, even if it need hold only for sufficiently large $n$.
 
 ## Argument
 
-1. Complement values and encode a permutation by two increasing lattice paths with matched marks. Reflection and a change of variables give a linear system with finite rows.
-
-2. Modulo two, symmetry reduces the system to the diagonal and excludes quadratic dependence. Over characteristic zero, its layers give meromorphic continuation after adjoining a square root.
-
-3. Assuming a recurrence allows denominator clearing and a Hankel determinant argument, forcing the excluded dependence. A differential equation over a characteristic-zero field would imply an eventual recurrence over the rationals.
+1. Complementing values replaces 1234 and 1324 by 4321 and 4231. Two words record the colors in position and value order. Matching occurrences of a given color by rank recovers the permutation. Tail exchange counts the pairs of paths between marks.
+2. After changing basis, only five consecutive total indices interact. Modulo two, the off-diagonal terms cancel in pairs. The orders of consecutive diagonal ratios increase while the degree bounds on a hypothetical relation stay fixed. This excludes every relation of degree at most two for the transformed series.
+3. On each smaller disk we express the array through finitely many initial entries with convergent multipliers. A projection and the identities at two roots imply a representation over the field of quotients with one square root adjoined. Section 7 transfers sums only at contracted arguments.
+4. A differential system over the rationals would give Hankel determinants too small to be nonzero after clearing denominators. Rationality of the two components of the transformed series would contradict the preceding degree obstruction.
+5. [Proposition 9.1](../paper/sections/09-conclusion.tex) relates the four formulations. It uses the Euler derivative to equalize rising factorials and a rational functional to descend coefficients. The [formal proof](../lean/PermutationAvoidance/Recurrence.lean) applies to any natural-valued sequence.
 
 ## Source sections
 
@@ -20,7 +22,7 @@ Let $a_n$ count the permutations avoiding both $1234$ and $1324$, with $a_0=1$. 
 - [4. A quadratic obstruction modulo two](../paper/sections/04-parity.tex)
 - [5. The equations on layers](../paper/sections/05-layers.tex)
 - [6. Finitely many initial values](../paper/sections/06-columns.tex)
-- [7. Two roots and a quadratic extension](../paper/sections/07-roots.tex)
+- [7. Two roots and the field containing the series](../paper/sections/07-roots.tex)
 - [8. An arithmetic lemma for differential systems](../paper/sections/08-determinants.tex)
 - [9. Excluding recurrences and differential equations](../paper/sections/09-conclusion.tex)
 - [10. Formal verification and provenance](../paper/sections/10-formalization.tex)

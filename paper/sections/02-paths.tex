@@ -3,9 +3,11 @@
 In a permutation diagram the horizontal coordinate is position and the vertical coordinate is value. Call an inversion a pair of points with the earlier one higher. Avoidance of $4321$ and $4231$ says exactly that every open rectangle with an inversion as opposite corners contains at most one point. The two possible orders of two interior points account for the two patterns.
 
 \subsection{Two words}
-Color a point $U$ if it is a left-to-right maximum. Among the remaining points color the right-to-left minima $D$, and the others $M$. Each color is increasing. For $M$, an inversion between two such points could be extended on the left by a higher point and on the right by a lower point, contradicting avoidance. Read the colors in position order to obtain $P$ and in increasing value order to obtain $Q$. The two words have the same multiplicities. Matching occurrences of each color by rank recovers the permutation.
+Color a point $U$ if it is a left-to-right maximum. Among the remaining points color the right-to-left minima $D$, and the others $M$. Each color is increasing. For $M$, an inversion between two such points could be extended on the left by a higher point and on the right by a lower point, contradicting avoidance. We call the points of color $M$ \emph{marks}. Read the colors in position order to obtain $P$ and in increasing value order to obtain $Q$. The two words have the same multiplicities. Matching occurrences of each color by rank recovers the permutation.
 
-Write $u_P(i),d_P(i)$ for the numbers of $U,D$ preceding point $i$ in $P$, and similarly for $Q$ at its matched position.
+For a point $i$ let $u_P(i),d_P(i)$ count the letters $U,D$ before $i$
+in $P$, and define $u_Q(i),d_Q(i)$ using its matched position in $Q$.
+The following test characterizes the pairs we must count.
 \begin{lemma}\label{l:code}
 A pair of equal-content words encodes a permutation in the class with its specified colors if and only if the following conditions hold.
 \begin{enumerate}
@@ -18,9 +20,36 @@ A pair of equal-content words encodes a permutation in the class with its specif
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-Every point other than a left-to-right maximum has an earlier higher maximum. A point of color $M$ also has a later lower right-to-left minimum, which cannot be a left-to-right maximum. These are the first two inequalities. Two marked points $i,j$ can be enclosed together precisely when one can choose a $U$ before $i$ and above $j$ and a $D$ after $j$ and below $i$. This is the failure of the third condition. Arbitrary enclosing corners can always be moved out to a left maximum and a right minimum by taking the maximum of the initial segment and the minimum of the final segment. If any two marks can be enclosed, two consecutive ones can be enclosed since they increase.
+\emph{Necessity.}
+A point other than a left-to-right maximum has an earlier higher
+left-to-right maximum. Its rank among the $U$'s lies between
+$u_Q(i)+1$ and $u_P(i)$, giving (1). For a mark there is also a
+later lower right-to-left minimum. This minimum cannot be a
+left-to-right maximum, so it has color $D$ and gives (2).
 
-Conversely, match letters by rank. Each non-$U$ point has a preceding higher $U$ by the first condition. No $U$ can have a higher point before it since that point, if not a $U$, could itself be replaced by an even earlier higher $U$. The second condition supplies a later lower $D$ for each $M$. No $D$ can have a lower point after it, since a later lower $M$ would give a still later lower $D$, and a later $U$ is higher. Thus the coloring is the one specified. Any violation of avoidance would have two interior points of color $M$ and would violate the last condition.
+Two marks $i,j$ in increasing order fit inside an inversion rectangle
+exactly when
+\[
+ u_P(i)>u_Q(j)\qquad\text{and}\qquad d_Q(i)>d_P(j).
+\]
+Indeed these inequalities specify a $U$ before $i$ and above $j$ and a $D$
+after $j$ and below $i$. Given any enclosing inversion, we may take
+the highest point before $i$ and the lowest point after $j$ as corners.
+For successive marks the two inequalities would violate (3).
+Avoidance therefore implies (3).
+
+\emph{Sufficiency.}
+After matching by rank, each color is increasing. By (1), each non-$U$
+point has an earlier higher $U$. If a $U$ had a higher point before it,
+we could therefore find an earlier higher $U$, a contradiction.
+By (2), every mark has a later lower $D$. If a $D$ had a later lower
+point, that point could be neither a $U$ nor a $D$. A later lower mark
+would give a still later lower $D$, also impossible. Thus the colors
+agree with the prescribed rule.
+
+Any two points inside an inversion rectangle must both be marks.
+Since marks increase, the same rectangle would contain a pair of
+successive marks. The corner test would contradict (3).
 \end{proof}
 
 \subsection{Between successive marks}
@@ -34,7 +63,20 @@ The last condition of Lemma~\ref{l:code} becomes
 \end{equation}
 This is automatic at the start and for a segment ending at state $(0,0)$.
 
-The remaining rule is that the two segments have no common vertex. To see it, first ignore the marks. At level $j$ the leftmost point of the first path is reached just after its $j$th up-step. The rightmost point of the second path at this level occurs just before its $j$th up-step. Thus the first condition of Lemma~\ref{l:code} at the matched $D$ letters puts the first path strictly to the right at every common level. Conversely disjoint paths cannot change their order, and at the first common level the second starts on the left. Cutting at marks preserves this test. In fact, a portion of the first path before a mark is strictly below every portion of the second after it. A portion of the first after the mark is strictly to the right of every portion of the second before it. The $U$ inequality at a mark itself is exactly positivity of the first state coordinate.
+To interpret condition (1) at the letters $D$, ignore the marks for a moment.
+At a common height $j$ the first path reaches its leftmost vertex just
+after its $j$th up-step. The second reaches its rightmost vertex just
+before its $j$th up-step, since it starts one unit higher. By (1) the
+first vertex lies strictly to the right of the second. Conversely,
+disjoint paths cannot reverse their order, and the second starts on
+the left at the first common level.
+
+We can test disjointness separately between successive marks.
+Before a mark the first path lies strictly below the second path
+after that mark. After the mark the first path lies strictly to the
+right of the second path before it. Condition (1) at the mark itself
+is $h>0$, and condition (2) is $k>0$. We assign weight $z$ to
+every letter of either word, including each occurrence of $M$.
 
 \filbreak
 \begin{remark}\label{r:example}
@@ -81,15 +123,32 @@ For example, in the complemented class consider the permutation $42513$. The tab
 \end{minipage}
 \par\smallskip
 
-Read both paths up and to the right. The diamonds indicate the matched letters $M$. At this mark the state is $(1,1)$. The remaining segments have words $UDD$ and $DUU$. Their counts $(a,b,c,d)=(1,2,2,1)$ give final state $(0,0)$ by \eqref{eq:destination}. In the enumeration the two segments together with the pair of marks contribute $z^{10}$.
+The diamonds indicate the matched letters $M$ at state $(1,1)$.
+After the mark the segments $UDD$ and $DUU$ have step counts
+$(a,b,c,d)=(1,2,2,1)$, so the final state is $(0,0)$ by
+\eqref{eq:destination}. The two steps before the mark, the two letters
+$M$ and the six remaining steps give the complete pair weight
+$z^2z^2z^6=z^{10}$.
 \end{remark}
 
 \subsection{Reflection and the series}
-Give each step in either word weight $z$, so a pair of matching marks has weight $z^2$. For nonnegative states write $E(h,k;H_0,K_0)$ for the sum of weights of legal unmarked segments. Let $\cA$ count all segments satisfying \eqref{eq:destination}, and $\cB$ the ones that violate \eqref{eq:clear}. Such a violation forces $c<h$ and hence disjointness. Let $\mathcal R$ count all segments satisfying
+To enumerate the segments, we subtract those that violate
+\eqref{eq:clear} and those whose paths meet.
+For nonnegative states let $E(h,k;H_0,K_0)$ be the sum of weights
+of legal unmarked segments. Write $\cA$ for the sum over all pairs
+satisfying \eqref{eq:destination} and $\cB$ for the part violating
+\eqref{eq:clear}. Since $c<h$ in $\cB$, the two paths are disjoint
+there. To count the meeting pairs let $\mathcal R$ be the sum over
+all pairs satisfying
 \[
  h+a+H_0=c,\qquad k+1+d+K_0+1=b.
 \]
-These are the swapped endpoints. Every such pair meets, since the first path ends weakly to the left and strictly above the second. Exchange the two tails after their first common vertex. The common vertices of two north-east paths are linearly ordered along both paths, so this is a weight-preserving involution between the meeting pairs with the two endpoint orders. We obtain
+These are the swapped endpoints. Every such pair meets, since the
+first path ends weakly to the left and strictly above the second.
+For a pair that meets we exchange the tails after the first common
+vertex. The common vertices occur in the same order along both
+paths, so the exchange is a weight-preserving involution between
+the meeting pairs with the two endpoint orders. Hence
 \begin{equation}\label{eq:reflect}
  E=\cA-\cB-\mathcal R .
 \end{equation}

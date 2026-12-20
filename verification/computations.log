@@ -3,4 +3,4 @@ Kernel factorization: polynomial difference is zero
 Enumeration for n=0..11: 1 1 2 6 22 90 396 1837 8864 44074 224352 1163724
 Five-layer recurrence and container counts agree through q^40.
 Diagonal recurrence modulo 2 for i=0..6 through w^80.
-PASS exact computations
+PASS exact checks and numerical examples

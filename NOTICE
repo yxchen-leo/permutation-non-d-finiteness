@@ -1,5 +1,5 @@
 Non-D-finiteness for permutations avoiding 1234 and 1324
-Software and manuscript, version 1.0.0
+Software and manuscript, version 1.1.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The Lean development, computation programs, verification and build scripts,
@@ -23,7 +23,12 @@ approach.
 The public precursor is at
 https://github.com/yxchen-leo/open-math-agents/tree/73cbf6d80fb74e289da0fbe071517e1b92249352/research/oeis-a053617
 
-Changes in this edition include splitting the proof into modules, porting to
+Changes in the original edition include splitting the proof into modules, porting to
 Lean 4.35.0, adding independent paper statements and providing verification
 tools. The original contributors retain credit for their respective work.
 OpenAI Codex (GPT-6) was used extensively. See docs/contributions.md.
+
+Version 1.1.0 adds the standalone Recurrence module and specializes it in
+Generating. It extends the comparison targets and updates verification,
+references and exposition. OpenAI Codex (gpt-6.3-astra) assisted in this
+revision. Credits above refer to the original development.

@@ -15,7 +15,7 @@ def verify() -> None:
     if result.returncode or result.stdout != expected or not expected.strip():
         raise SystemExit("Unexpected computation result\n" + result.stdout[-4000:])
     print(result.stdout, end="")
-    print("PASS exact computations")
+    print("PASS exact checks and numerical examples")
 
 
 if __name__ == "__main__":

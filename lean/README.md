@@ -4,28 +4,37 @@ Lean 4.35.0 is fixed by [lean-toolchain](lean-toolchain). [lakefile.toml](lakefi
 
 ## Entry points
 
-- [Challenge.lean](Challenge.lean) imports Mathlib only and states 3 questions. Each deliberate `sorry` marks one proof obligation.
-- [Solution.lean](Solution.lean) imports [PermutationAvoidance.lean](PermutationAvoidance.lean) and proves the same 3 statements using the development. It never imports the challenge.
-- [comparator.json](comparator.json) names the 3 statements. It leaves no definition open for replacement. [audit.json](audit.json) adds 13 theorems and lists all 11 modules in build order.
+* [Challenge](Challenge.lean) imports Mathlib and states 12 obligations, each with a deliberate placeholder.
+* [Solution](Solution.lean) proves the results in a separate environment. No proof module imports the challenge.
+* [Audit](Audit.lean) queries the axiom dependencies of 12 comparison targets and 711 additional theorems. The [theorem map](../docs/theorem-map.md) identifies each part of the argument.
 
-The question and answer intentionally have matching names in separate environments. Import `PermutationAvoidance` to use the library or `Solution` to use the paper-facing declarations. Importing both question and answer in one environment would duplicate the declarations.
+[Recurrence](PermutationAvoidance/Recurrence.lean) imports only Mathlib. It proves the two equivalences for arbitrary sequences of natural numbers. [Generating](PermutationAvoidance/Generating.lean) specializes them to the permutation counts. The [earlier proof](https://github.com/lefttosolve2/open-math-agents/blob/c7333ff83be358c62c08d9e9b4812246af57a8ac/proofs/oeis-a053617.lean) corresponds to the obstruction in [Obstruction](PermutationAvoidance/Obstruction.lean).
 
-## Check locally
+## Build
 
-Run `lake exe cache get` and `lake build` here. The question module produces 3 expected placeholder warnings. From the repository root run `python scripts/check_lean.py` to reconstruct the modules in fresh storage, compare the theorem statements and replay the exported dependencies. See the [reproduction guide](../docs/reproducibility.md) for the trust assumptions and the optional Linux command.
+From this directory run
 
-## Module order
+```sh
+lake exe cache get
+lake build
+```
+
+To check the statement comparison and the exported proofs as well, run `python scripts/check_lean.py` from the repository root. See the [instructions](../docs/reproducibility.md) and [release checks](../verification/README.md).
+
+## Direct imports in build order
 
 | Module | Direct imports |
 | --- | --- |
+| [Challenge](Challenge.lean) | `Mathlib` |
 | [PermutationAvoidance.Encoding](PermutationAvoidance/Encoding.lean) | `Mathlib` |
+| [PermutationAvoidance.Recurrence](PermutationAvoidance/Recurrence.lean) | `Mathlib` |
 | [PermutationAvoidance.Walks](PermutationAvoidance/Walks.lean) | `PermutationAvoidance.Encoding` |
 | [PermutationAvoidance.Transfer](PermutationAvoidance/Transfer.lean) | `PermutationAvoidance.Walks` |
 | [PermutationAvoidance.Parity](PermutationAvoidance/Parity.lean) | `PermutationAvoidance.Transfer` |
 | [PermutationAvoidance.Arithmetic](PermutationAvoidance/Arithmetic.lean) | `PermutationAvoidance.Parity` |
 | [PermutationAvoidance.Layers](PermutationAvoidance/Layers.lean) | `PermutationAvoidance.Arithmetic` |
 | [PermutationAvoidance.Obstruction](PermutationAvoidance/Obstruction.lean) | `PermutationAvoidance.Layers` |
-| [PermutationAvoidance.Generating](PermutationAvoidance/Generating.lean) | `PermutationAvoidance.Obstruction` |
+| [PermutationAvoidance.Generating](PermutationAvoidance/Generating.lean) | `PermutationAvoidance.Obstruction`, `PermutationAvoidance.Recurrence` |
 | [PermutationAvoidance](PermutationAvoidance.lean) | `PermutationAvoidance.Generating` |
 | [Solution](Solution.lean) | `PermutationAvoidance` |
-| [Challenge](Challenge.lean) | `Mathlib` |
+| [Audit](Audit.lean) | `Solution` |

@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   paper:
-    name: Manuscript, checksums and exact examples
+    name: Manuscript, checksums and finite calculations
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -23,14 +23,14 @@ jobs:
       - name: Install XeLaTeX
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-pictures texlive-latex-extra texlive-fonts-recommended lmodern
       - name: Build twice from source and archive and check computations
         run: python3 scripts/verify_all.py --paper-only --engine xelatex
 
   proof:
     name: Lean, theorem comparison and kernel replay
     runs-on: ubuntu-24.04
-    timeout-minutes: 160
+    timeout-minutes: 100
     env:
       LEAN_NUM_THREADS: '2'
     steps:

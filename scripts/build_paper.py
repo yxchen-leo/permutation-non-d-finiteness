@@ -28,7 +28,7 @@ def build(source: Path, target: Path, engine: str = "auto", cached: bool = False
     if not shutil.which(engine):
         raise SystemExit(f"Missing {engine}. Install Tectonic or XeLaTeX and the listed packages.")
     env = os.environ.copy()
-    env.setdefault("SOURCE_DATE_EPOCH", "1797379200")
+    env.setdefault("SOURCE_DATE_EPOCH", "1797552000")
     env.setdefault("FORCE_SOURCE_DATE", "1")
     with tempfile.TemporaryDirectory(prefix="paper-") as tmp:
         wd = Path(tmp)

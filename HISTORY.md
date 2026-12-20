@@ -1,5 +1,11 @@
 # Version history
 
+## Version 1.1.0 · 20 December 2026
+
+Theorem 1.1 now excludes eventual recurrences over every characteristic-zero field. [Proposition 9.1](paper/sections/09-conclusion.tex) and [Recurrence](lean/PermutationAvoidance/Recurrence.lean) give both directions of the comparison with the rational formulation. The two-path example, extraction of coefficients, projection, determinant estimate and source references have been revised.
+
+The [comparison](lean/comparator.json) covers 12 statements. The [index](docs/lean-index.md) links to all 723 audited declarations. The release includes a verified correspondence with the earlier single-file proof, and separate finite checks.
+
 ## Repository release v1.0.1 · 18 December 2026
 
 State the linear recurrence obstruction precisely and separate it from the open question about nonlinear differential equations. The manuscript and proof sources are unchanged from the 18 December layout update.
