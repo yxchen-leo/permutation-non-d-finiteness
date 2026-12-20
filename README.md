@@ -1,55 +1,49 @@
 # Non-D-finiteness for permutations avoiding 1234 and 1324
 
-[Companion paper, v1.0.0](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/ebf15b801cd28778adf4a8a6979508b933b4755b/output/pdf/PermutationAvoidance.pdf) · [Statement map](formalization.yaml) · [Challenge](lean/Challenge.lean) · [Solution](lean/Solution.lean)
+**Chen Yanxi** · Lean 4.35.0 · [Release v1.1.0](https://github.com/yxchen-leo/permutation-non-d-finiteness/releases/tag/v1.1.0) · [Manuscript](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1/output/pdf/PermutationAvoidance.pdf) · [Complete development](https://github.com/yxchen-leo/permutation-non-d-finiteness/tree/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1)
 
-Let $a_n$ count the permutations avoiding both $1234$ and $1324$, with $a_0=1$. Then $A(t)=\sum_{n\ge0}a_nt^n$ satisfies no nonzero linear differential equation with polynomial coefficients and polynomial right side over any field of characteristic zero. The sequence has no eventual nonzero polynomial recurrence over the rationals.
+[Statement file](lean/Challenge.lean) · [Solutions](lean/Solution.lean) · [Comparator](lean/comparator.json) · [Metadata](formalization.yaml) · [Paper correspondence](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1/docs/theorem-map.md)
 
-## Scope
+The ordinary generating function for all permutations avoiding 1234 and 1324 is not D-finite. Over any field of characteristic zero the counts satisfy no nonzero polynomial-coefficient linear recurrence on a tail and the series satisfies no nonzero linear differential equation with polynomial coefficients and polynomial right side.
 
-All three assertions of Theorem 1.1. The original pattern counts, the eventual recurrence obstruction over the rationals and the formal power series statements over arbitrary characteristic-zero fields are included.
+[OEIS A053617](https://oeis.org/A053617) concerns the ordinary generating function of all permutations in the class. The [Left to Solve proof](https://github.com/lefttosolve2/open-math-agents/pull/294216) rules out a rational polynomial recurrence valid at every index. This revision of the [first version](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000035&version=1) includes the equivalence for any natural-valued sequence. It allows coefficients in any field of characteristic zero and recurrences valid only on a tail.
 
-The formal proof uses coefficient arrays for the transfer relation and denominator clearing on smaller disks. The paper uses equivalent rational kernels and a pole argument. The conjecture on nonlinear algebraic differential equations is outside the result.
+The paper uses a kernel equation and a pole argument. The Lean proof uses a different obstruction. The nonlinear question in [Conjecture 5.4](https://arxiv.org/pdf/1510.00269#page=22) remains outside these results.
 
-## Reading the independent statements
+## Compared statements
 
-The [Comparator configuration](lean/comparator.json) selects the following results, in this order.
+- `PermutationAvoidanceClaim.no_recurrence`. Theorem 1.1. No eventual recurrence over the rationals.
+- `PermutationAvoidanceClaim.no_polynomial_rhs`. Theorem 1.1. No linear differential equation with polynomial right side over a field of characteristic zero.
+- `PermutationAvoidanceClaim.not_d_finite`. Theorem 1.1. Non-D-finiteness of the original series over any field of characteristic zero.
+- `PermutationAvoidanceClaim.no_field_recurrence`. Theorem 1.1. No eventual linear recurrence with polynomial coefficients over the same field.
+- `PermutationAvoidanceClaim.original`. Section 1. The exact obstruction to rational P-recursiveness, beginning at n = 0.
+- `PermutationAvoidanceClaim.dfinite_iff`. Proposition 9.1. D-finiteness over K is equivalent to a rational recurrence at every index.
+- `PermutationAvoidanceClaim.eventual_iff`. Proposition 9.1. Equivalence with an eventual recurrence over K.
+- `PermutationAvoidanceClaim.polynomial_rhs`. Proposition 9.1. Descent from polynomial right sides over K to rational recurrences.
+- `PermutationAvoidanceClaim.complement`. Section 2. Exact count by complement and the open rectangle condition.
+- `PermutationAvoidanceClaim.quadratic_mod_two`. Proposition 4.1. No relation of degree at most two modulo two after clearing denominators.
+- `PermutationAvoidanceClaim.quadratic`. Proposition 4.1. No relation of degree at most two with integral polynomial coefficients.
+- `PermutationAvoidanceClaim.hankel`. Lemma 8.1(2). Eventual vanishing of initial Hankel determinants implies rationality over a field.
 
-The function `occurrences` counts strictly increasing quadruples of positions whose four images have exactly the pairwise order of the specified pattern. The function `count` counts all permutations of `Fin n` with zero such quadruples for both 1234 and 1324. In particular, the empty permutation is counted once. The coefficient of $t^n$ in `series K` is the natural-number count mapped into $K$.
-
-- `PermutationAvoidanceClaim.no_recurrence`. For every threshold $N$ and order $r$, no choice of rational polynomials $p_0,\ldots,p_r$ with $p_r\ne0$ can make $\sum_{i=0}^r p_i(n)a_{n+i}=0$ for every $n\ge N$. Lower coefficients may vanish and order zero is included.
-
-- `PermutationAvoidanceClaim.no_polynomial_rhs`. In any field $K$ of characteristic zero, applying a nonzero linear differential operator with coefficients in $K[t]$ to the ordinary formal series never gives a polynomial. The operator has arbitrary finite order and a nonzero leading polynomial. Derivatives are iterated formal derivatives, with the zeroth derivative equal to the series itself.
-
-- `PermutationAvoidanceClaim.not_d_finite`. In particular there is no such homogeneous equation. This is the failure of D-finiteness over each such field. The coefficients need no analytic interpretation.
-
-The challenge states 3 proof obligations. Its placeholders are intentional. The solution imports the proof modules separately. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. They express propositional extensionality, classical choice and soundness of quotients. The [statement map](formalization.yaml) records the correspondence with the paper, assumptions and items outside the formal proof.
+Left to Solve uses a rational recurrence starting at zero. For natural counts this is equivalent to D-finiteness over any characteristic-zero field and to a recurrence with finitely many exceptions. The formal argument derives the transfer relation on coefficient arrays and works on smaller disks in the analytic step. The manuscript uses rational kernels and a pole argument. The stronger conjecture about nonlinear algebraic differential equations is outside the result.
 
 ## Verification
 
-Use Lean 4.35.0 with the checked-in Lake manifest. Run the following from the directory containing `lakefile.toml`.
+The only allowed axioms are `Classical.choice`, `Quot.sound` and `propext`. The independent statement file imports no proof modules. Its 12 placeholders specify the questions. The solution supplies the proofs. The configuration, sources of the proofs and pinned dependencies are identical to those in the linked release.
+
+From the repository root, with Git and elan installed, run the following commands. The final command uses Linux with bubblewrap and user namespaces enabled.
 
 ```sh
+cd lean
 lake exe cache get
-lake build Solution
-lake build Challenge
+lake build Challenge Solution
+lake comparator --config comparator.json
 ```
 
-## Sources and contributions
+For additional axiom reports and portable replay, use the [verification instructions](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1/docs/reproducibility.md) in the source release. The [workflow](.github/workflows/palomar.yml) calls the full Palomar mechanical preflight.
 
-[Original question or sequence](https://oeis.org/A053617) · [Earlier public record](https://github.com/lefttosolve2/open-math-agents/pull/294216)
+## Authorship and use
 
-Jay Pantone recorded the conjecture in OEIS A053617. Sudharsan Rajendiran supplied the benchmark statement. Contributors 12fn and HamsaOmar-dev discussed complements and avoidance classes. Albert, Homberger, Pantone, Shar and Vatter developed the related container approach.
+Chen Yanxi is the author and maintainer. OpenAI Codex assisted extensively in research, proof development, writing and validation. [Contributions](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1/docs/contributions.md) and [formalization.yaml](formalization.yaml) record the sources, earlier results and model attribution. Independent peer review is unconfirmed and priority is unknown.
 
-The motivating OEIS question concerns the entire avoidance class. The [container paper](https://arxiv.org/abs/1510.00269) studies related classes and poses a stronger question in Conjecture 5.4. The [involution enumeration](https://arxiv.org/abs/2609.39952) restricts the permutations, while the [q-difference results](https://arxiv.org/abs/2608.09078) treat other patterns. This project concerns only the linear differential and recurrence obstructions for the stated pair.
-
-The proof has been separated into the permutation encoding, the path transfer, a mod-two obstruction, the arithmetic and local analytic arguments and the formal power series consequences. The article follows the two-path proof. An earlier draft used a different container argument.
-
-The linked paper and the code in this repository were developed together. The code reorganizes and extends the earlier development in the same account. It retains the external contributions and ports the earlier work to the stated toolchain. Priority for the result as a whole has not been established.
-
-See also the [earlier standalone formalization](https://github.com/yxchen-leo/open-math-agents/tree/73cbf6d80fb74e289da0fbe071517e1b92249352/research/oeis-a053617) and the [detailed attribution](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/ebf15b801cd28778adf4a8a6979508b933b4755b/docs/contributions.md).
-
-OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization, computation, verification and writing. The human author and responsible maintainer is Chen Yanxi. The reported checking comprised machine verification and a Codex review of the statements against the manuscript. No independent human review or endorsement is claimed.
-
-## License
-
-The files in this snapshot are distributed under [Apache-2.0](LICENSE). See the [notice](NOTICE) and the [upstream notice](lean/UPSTREAM-NOTICE.txt). The separately linked paper is outside this distribution.
+The contents of this branch are distributed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The manuscript retains its separate copyright.
