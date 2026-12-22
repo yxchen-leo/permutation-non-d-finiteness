@@ -23,8 +23,8 @@ The classical complex-field equivalence is [Stanley's Theorem 1.5](https://math.
 | Proposition 9.1. Equivalence with an eventual recurrence over K | [`PermutationAvoidanceClaim.eventual_iff`](../lean/Solution.lean#L68) |
 | Proposition 9.1. Descent from polynomial right sides over K to rational recurrences | [`PermutationAvoidanceClaim.polynomial_rhs`](../lean/Solution.lean#L74) |
 | Section 2. Exact count by complement and the open rectangle condition | [`PermutationAvoidanceClaim.complement`](../lean/Solution.lean#L88) |
-| Proposition 4.1. No relation of degree at most two modulo two after clearing denominators | [`PermutationAvoidanceClaim.quadratic_mod_two`](../lean/Solution.lean#L104) |
-| Proposition 4.1. No relation of degree at most two with integral polynomial coefficients | [`PermutationAvoidanceClaim.quadratic`](../lean/Solution.lean#L110) |
+| Proposition 4.1. For the original counting series A(t), put H(x) = A((x/(1+x²))²). No nonzero polynomial P(x,y) over F₂ of degree at most two in y vanishes at the coefficientwise reduction of H(x) modulo two. | [`PermutationAvoidanceClaim.quadratic_mod_two`](../lean/Solution.lean#L104) |
+| Proposition 4.1. For the original counting series A(t), put H(x) = A((x/(1+x²))²). No nonzero polynomial P(x,y) over the integers of degree at most two in y vanishes at y = H(x). | [`PermutationAvoidanceClaim.quadratic`](../lean/Solution.lean#L110) |
 | Lemma 8.1(2). Eventual vanishing of initial Hankel determinants implies rationality over a field | [`PermutationAvoidanceClaim.hankel`](../lean/Solution.lean#L116) |
 
 The last two quadratic tests use series with finite support as polynomial coefficients. Over the integers this gives the rational-function statement by clearing the three polynomial denominators and the finitely many rational number denominators. The same clearing of polynomial denominators works modulo two.

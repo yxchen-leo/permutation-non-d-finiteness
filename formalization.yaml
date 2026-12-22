@@ -246,11 +246,11 @@ alignment:
     lean: PermutationAvoidanceClaim.complement
     module: lean/Solution.lean
     status: proved
-  - source: Proposition 4.1. No relation of degree at most two modulo two after clearing denominators
+  - source: Proposition 4.1. For the original counting series A(t), put H(x) = A((x/(1+x²))²). No nonzero polynomial P(x,y) over F₂ of degree at most two in y vanishes at the coefficientwise reduction of H(x) modulo two.
     lean: PermutationAvoidanceClaim.quadratic_mod_two
     module: lean/Solution.lean
     status: proved
-  - source: Proposition 4.1. No relation of degree at most two with integral polynomial coefficients
+  - source: Proposition 4.1. For the original counting series A(t), put H(x) = A((x/(1+x²))²). No nonzero polynomial P(x,y) over the integers of degree at most two in y vanishes at y = H(x).
     lean: PermutationAvoidanceClaim.quadratic
     module: lean/Solution.lean
     status: proved
