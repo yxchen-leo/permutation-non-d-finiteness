@@ -15,7 +15,7 @@ sources:
 - title: Non-D-finiteness for permutations avoiding 1234 and 1324
   authors:
   - Chen Yanxi
-  id: https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1/output/pdf/PermutationAvoidance.pdf
+  id: https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/5c4ce503174684a1e0e746f480b6292f18fe021a/output/pdf/PermutationAvoidance.pdf
   type: paper
   relationship: formalizes
   location: Theorem 1.1, Propositions 4.1 and 9.1, and the Hankel criterion in Lemma 8.1(2).
@@ -73,15 +73,15 @@ related_formalizations:
     agree with the port. The target is equivalent to the OEIS assertion by Proposition 9.1.
 - id: https://github.com/lefttosolve2/open-math-agents/pull/294216
   relationship: builds-on
-  note: Single-file proof by yxchen-leo, merged 17 December 2026. See https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1/verification/provenance.json
+  note: Single-file proof by yxchen-leo, merged 17 December 2026. See https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/5c4ce503174684a1e0e746f480b6292f18fe021a/verification/provenance.json
     for the exact files. Original submission used the two-path proof.
 - id: https://github.com/yxchen-leo/open-math-agents/tree/73cbf6d80fb74e289da0fbe071517e1b92249352/research/oeis-a053617
   relationship: builds-on
   note: Earlier independent Lean sources for the same problem. This edition reorganizes the proof, updates
-    the toolchain and adds comparisons with the paper. See https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1/docs/contributions.md.
-- id: https://github.com/yxchen-leo/permutation-non-d-finiteness/tree/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1
+    the toolchain and adds comparisons with the paper. See https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/5c4ce503174684a1e0e746f480b6292f18fe021a/docs/contributions.md.
+- id: https://github.com/yxchen-leo/permutation-non-d-finiteness/tree/5c4ce503174684a1e0e746f480b6292f18fe021a
   relationship: builds-on
-  note: This is the substantive Lean development of release v1.1.0. All proof modules, targets, configuration
+  note: This is the substantive Lean development of release v1.1.1. All proof modules, targets, configuration
     and the dependency lock are unchanged.
 classification:
   arxiv:
@@ -100,7 +100,7 @@ automation:
     - gpt-6.3-astra
     tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
   notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization,
-    computation, verification and writing. See https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1/docs/contributions.md
+    computation, verification and writing. See https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/5c4ce503174684a1e0e746f480b6292f18fe021a/docs/contributions.md
     for attribution. OpenAI Codex (gpt-6.3-astra) assisted with the 20 December revision, formal proofs
     and verification. Earlier credits refer to the corresponding editions.
 status:
@@ -251,11 +251,11 @@ alignment:
     lean: PermutationAvoidanceClaim.complement
     module: lean/Solution.lean
     status: proved
-  - source: Proposition 4.1. No relation of degree at most two modulo two after clearing denominators
+  - source: Proposition 4.1. For the original counting series A(t), put H(x) = A((x/(1+x²))²). No nonzero polynomial P(x,y) over F₂ of degree at most two in y vanishes at the coefficientwise reduction of H(x) modulo two.
     lean: PermutationAvoidanceClaim.quadratic_mod_two
     module: lean/Solution.lean
     status: proved
-  - source: Proposition 4.1. No relation of degree at most two with integral polynomial coefficients
+  - source: Proposition 4.1. For the original counting series A(t), put H(x) = A((x/(1+x²))²). No nonzero polynomial P(x,y) over the integers of degree at most two in y vanishes at y = H(x).
     lean: PermutationAvoidanceClaim.quadratic
     module: lean/Solution.lean
     status: proved

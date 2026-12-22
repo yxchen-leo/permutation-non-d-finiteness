@@ -1,5 +1,5 @@
 Non-D-finiteness for permutations avoiding 1234 and 1324
-Lean sources of repository release v1.1.0
+Lean sources of repository release v1.1.1
 
 Copyright 2026 Chen Yanxi for the new material.
 The files in this snapshot are distributed under the Apache License,
@@ -27,4 +27,4 @@ Version 1.1.0 adds the standalone Recurrence module and specializes it in
 Generating. It extends the comparison targets and updates the documentation.
 
 Full source and development history
-https://github.com/yxchen-leo/permutation-non-d-finiteness/tree/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1
+https://github.com/yxchen-leo/permutation-non-d-finiteness/tree/5c4ce503174684a1e0e746f480b6292f18fe021a

@@ -1,8 +1,8 @@
 # Non-D-finiteness for permutations avoiding 1234 and 1324
 
-**Chen Yanxi** · Lean 4.35.0 · [Release v1.1.0](https://github.com/yxchen-leo/permutation-non-d-finiteness/releases/tag/v1.1.0) · [Manuscript](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1/output/pdf/PermutationAvoidance.pdf) · [Complete development](https://github.com/yxchen-leo/permutation-non-d-finiteness/tree/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1)
+**Chen Yanxi** · Lean 4.35.0 · [Release v1.1.1](https://github.com/yxchen-leo/permutation-non-d-finiteness/releases/tag/v1.1.1) · [Manuscript](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/5c4ce503174684a1e0e746f480b6292f18fe021a/output/pdf/PermutationAvoidance.pdf) · [Complete development](https://github.com/yxchen-leo/permutation-non-d-finiteness/tree/5c4ce503174684a1e0e746f480b6292f18fe021a)
 
-[Statement file](lean/Challenge.lean) · [Solutions](lean/Solution.lean) · [Comparator](lean/comparator.json) · [Metadata](formalization.yaml) · [Paper correspondence](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1/docs/theorem-map.md)
+[Statement file](lean/Challenge.lean) · [Solutions](lean/Solution.lean) · [Comparator](lean/comparator.json) · [Metadata](formalization.yaml) · [Paper correspondence](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/5c4ce503174684a1e0e746f480b6292f18fe021a/docs/theorem-map.md)
 
 The ordinary generating function for all permutations avoiding 1234 and 1324 is not D-finite. Over any field of characteristic zero the counts satisfy no nonzero polynomial-coefficient linear recurrence on a tail and the series satisfies no nonzero linear differential equation with polynomial coefficients and polynomial right side.
 
@@ -21,8 +21,8 @@ The paper uses a kernel equation and a pole argument. The Lean proof uses a diff
 - `PermutationAvoidanceClaim.eventual_iff`. Proposition 9.1. Equivalence with an eventual recurrence over K.
 - `PermutationAvoidanceClaim.polynomial_rhs`. Proposition 9.1. Descent from polynomial right sides over K to rational recurrences.
 - `PermutationAvoidanceClaim.complement`. Section 2. Exact count by complement and the open rectangle condition.
-- `PermutationAvoidanceClaim.quadratic_mod_two`. Proposition 4.1. No relation of degree at most two modulo two after clearing denominators.
-- `PermutationAvoidanceClaim.quadratic`. Proposition 4.1. No relation of degree at most two with integral polynomial coefficients.
+- `PermutationAvoidanceClaim.quadratic_mod_two`. Proposition 4.1. For the original counting series A(t), put H(x) = A((x/(1+x²))²). No nonzero polynomial P(x,y) over F₂ of degree at most two in y vanishes at the coefficientwise reduction of H(x) modulo two..
+- `PermutationAvoidanceClaim.quadratic`. Proposition 4.1. For the original counting series A(t), put H(x) = A((x/(1+x²))²). No nonzero polynomial P(x,y) over the integers of degree at most two in y vanishes at y = H(x)..
 - `PermutationAvoidanceClaim.hankel`. Lemma 8.1(2). Eventual vanishing of initial Hankel determinants implies rationality over a field.
 
 Left to Solve uses a rational recurrence starting at zero. For natural counts this is equivalent to D-finiteness over any characteristic-zero field and to a recurrence with finitely many exceptions. The formal argument derives the transfer relation on coefficient arrays and works on smaller disks in the analytic step. The manuscript uses rational kernels and a pole argument. The stronger conjecture about nonlinear algebraic differential equations is outside the result.
@@ -40,10 +40,10 @@ lake build Challenge Solution
 lake comparator --config comparator.json
 ```
 
-For additional axiom reports and portable replay, use the [verification instructions](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1/docs/reproducibility.md) in the source release. The [workflow](.github/workflows/palomar.yml) calls the full Palomar mechanical preflight.
+For additional axiom reports and portable replay, use the [verification instructions](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/5c4ce503174684a1e0e746f480b6292f18fe021a/docs/reproducibility.md) in the source release. The [workflow](.github/workflows/palomar.yml) calls the full Palomar mechanical preflight.
 
 ## Authorship and use
 
-Chen Yanxi is the author and maintainer. OpenAI Codex assisted extensively in research, proof development, writing and validation. [Contributions](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/0d9b67d1b98c9ee8a50de0a7dc36c0e848473ec1/docs/contributions.md) and [formalization.yaml](formalization.yaml) record the sources, earlier results and model attribution. Independent peer review is unconfirmed and priority is unknown.
+Chen Yanxi is the author and maintainer. OpenAI Codex assisted extensively in research, proof development, writing and validation. [Contributions](https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/5c4ce503174684a1e0e746f480b6292f18fe021a/docs/contributions.md) and [formalization.yaml](formalization.yaml) record the sources, earlier results and model attribution. Independent peer review is unconfirmed and priority is unknown.
 
 The contents of this branch are distributed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The manuscript retains its separate copyright.
